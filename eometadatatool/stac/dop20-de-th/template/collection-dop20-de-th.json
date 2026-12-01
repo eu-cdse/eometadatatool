@@ -1,0 +1,125 @@
+{
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/attribution/v0.1.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json"
+  ],
+  "id": "dop20-de-th",
+  "type": "Collection",
+  "title": "Digital Orthophotos Thuringia (DOP20)",
+  "description": "Digital orthophotos of the Free State of Thuringia from the aerial surveys of the Thuringian State Office for Land Management and Geoinformation (TLBG), with a ground sample distance of 20 cm and four bands (red, green, blue, near infrared), in ETRS89 / UTM zone 32N (EPSG:25832). Most images are true orthophotos, rectified on an image-based surface model.\n\nThe 1 km tiles of the AdV standard are combined into mosaics on a 5 x 5 km grid; at the state border the mosaics are cropped to the occupied 1 km cells, and cells without data are filled with the value 255. The time range of a mosaic spans the flight dates of its cells.",
+  "attribution": "© GDI-Th, dl-de/by-2-0.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          9.8,
+          50.2,
+          12.7,
+          51.7
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2022-01-01T00:00:00Z",
+          "2023-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "license": "DL-DE-BY-2.0",
+  "keywords": [
+    "Orthophoto",
+    "DOP",
+    "Aerial imagery",
+    "True orthophoto",
+    "RGBI",
+    "AdV",
+    "Thuringia",
+    "Germany",
+    "CODE-DE"
+  ],
+  "providers": [
+    {
+      "name": "TLBG",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://tlbg.thueringen.de"
+    },
+    {
+      "name": "CloudFerro",
+      "roles": [
+        "host"
+      ],
+      "url": "https://cloudferro.com/"
+    }
+  ],
+  "assets": {
+    "flight_dates": {
+      "href": "s3://eodata/codede-aerial-surveys/Thuringia_LBG/orthophotos/befliegungsdaten_shape_overview/DOP20_1x1_2024-06-07_RDS_utm.csv",
+      "type": "text/csv",
+      "title": "Flight dates per 1 km cell",
+      "description": "One row per 1 km AdV cell (NAME, e.g. 32_561_5609) with the flight date (ERFASSUNG), the elevation model (BEZUG: bDOM = true orthophoto), the flight number (BILDFLUG) and the publication month (PUBLIKATIO). A mosaic covers the cells inside its bounds.",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 920919
+    },
+    "flight_blocks": {
+      "href": "s3://eodata/codede-aerial-surveys/Thuringia_LBG/orthophotos/befliegungsdaten_shape_overview/DOP20_1x1_2024-06-07_RDS_utm_Bildflug.pdf",
+      "type": "application/pdf",
+      "title": "Overview map of the flight blocks",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 1599916
+    }
+  },
+  "themes": [
+    {
+      "scheme": "https://earth.esa.int/concepts/concept_scheme/earth-topics",
+      "concepts": [
+        {
+          "id": "e4d01e03-0ef5-5b4c-b40f-2b5f49667f53",
+          "title": "Land Surface",
+          "url": "https://earth.esa.int/concept/e4d01e03-0ef5-5b4c-b40f-2b5f49667f53"
+        },
+        {
+          "id": "b7b22d64-0523-501c-90b2-ca31d5d6fd3c",
+          "title": "Land Use and Land Cover",
+          "url": "https://earth.esa.int/concept/b7b22d64-0523-501c-90b2-ca31d5d6fd3c"
+        },
+        {
+          "id": "fab1e346-243f-51a2-84f2-2b9061140b82",
+          "title": "Mapping and Cartography",
+          "url": "https://earth.esa.int/concept/fab1e346-243f-51a2-84f2-2b9061140b82"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "rel": "license",
+      "href": "https://www.govdata.de/dl-de/by-2-0",
+      "type": "text/html",
+      "title": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://geomis.geoportal-th.de/geonetwork/srv/api/records/3940ce6d-a2fc-44cf-9b30-916f999750ae",
+      "type": "text/html",
+      "title": "TLBG metadata record: Digitale Orthophotos"
+    },
+    {
+      "rel": "about",
+      "href": "https://www.adv-online.de/sites/default/files/documents/2026-04/PQS_DOP.pdf",
+      "type": "application/pdf",
+      "title": "AdV product and quality standard for digital orthophotos"
+    }
+  ]
+}

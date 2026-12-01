@@ -1,0 +1,190 @@
+include:
+- template: Security/Secret-Detection.gitlab-ci.yml
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+default:
+  image: nixos/nix:latest
+
+stages:
+- test
+- build
+- bump
+- sync
+
+# Tests run in merge request pipelines only; master pipelines build and bump.
+.mr-only-rules: &mr_only_rules
+  - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+test_core_functions:
+  stage: test
+  rules: *mr_only_rules
+  script:
+    - nix-shell --run "python .venv/bin/pytest -n auto tests/test_checksum.py tests/test_clas_utils.py tests/test_dict_to_tree.py tests/test_dlc.py tests/test_function_namespace.py tests/test_framework.py tests/test_collection_name.py tests/test_odata_auth.py"
+
+test_gdal_transform:
+  stage: test
+  rules: *mr_only_rules
+  script:
+    - nix-shell --run "python .venv/bin/pytest -n auto tests/test_gdal_transform.py"
+
+test_geometry:
+  stage: test
+  rules: *mr_only_rules
+  script:
+    - nix-shell --run "python .venv/bin/pytest -n auto tests/geometry tests/test_geom_utils.py"
+
+test_stac:
+  stage: test
+  rules: *mr_only_rules
+  script:
+    - nix-shell --run "python .venv/bin/pytest -n auto tests/test_links.py tests/test_collection.py tests/test_item_examples.py tests/test_template_structure.py tests/test_template_output.py tests/test_landsat_mosaic.py"
+  artifacts:
+    when: on_failure
+    name: test-stac-output
+    paths:
+      - test_collection_fail.json
+      - test_item_examples_fail.json
+      - test_template_output_fail.json
+      - test_template_structure_fail.json
+    expire_in: 1 week
+
+build-docker:
+  stage: build
+  tags:
+    - kubernetes
+  image:
+    name: registry-public.cloudferro.com/kaniko-project/executor:v1.9.2-debug
+    entrypoint: [""]
+  variables:
+    DOCKER_IMAGE: "${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHORT_SHA}"
+  script:
+    - mkdir -p /kaniko/.docker
+    - |
+      AUTH=$(printf '%s:%s' "$CI_REGISTRY_USER" "$CI_REGISTRY_PASSWORD" | base64 | tr -d '\n')
+      printf '{"auths":{"%s":{"auth":"%s"}}}\n' "$CI_REGISTRY" "$AUTH" > /kaniko/.docker/config.json
+    - |
+      /kaniko/executor \
+        --context "$CI_PROJECT_DIR" \
+        --dockerfile "$CI_PROJECT_DIR/Dockerfile" \
+        --destination "$DOCKER_IMAGE"
+
+# Point the `tool` submodule of a downstream project at this commit and push
+# it to that project's master. The push starts the downstream pipeline, which
+# builds its image and deploys it (stac/operations -> Argo CD).
+# BUMP_TOKEN: an access token of BUMP_PROJECT (write_repository) allowed to
+# push to its protected master branch.
+.bump-submodule:
+  stage: bump
+  tags:
+    - kubernetes
+  image: registry.cloudferro.com/utils/docker_cache:alpine-latest
+  needs: [build-docker]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  variables:
+    GIT_STRATEGY: none
+  script:
+    - apk add --no-cache git
+    - |
+      MASTER_SHA=$(git ls-remote "$CI_REPOSITORY_URL" "refs/heads/$CI_DEFAULT_BRANCH" | cut -f1)
+      if [ "$MASTER_SHA" != "$CI_COMMIT_SHA" ]; then
+        echo "$CI_DEFAULT_BRANCH moved on to $MASTER_SHA; its pipeline will bump ${BUMP_PROJECT}"
+        exit 0
+      fi
+    - git config --global user.email "gitlab@cloudferro.com"
+    - git config --global user.name "GitLab CI/CD"
+    - git clone --branch master "https://ci-bump:${BUMP_TOKEN}@${CI_SERVER_HOST}/${BUMP_PROJECT}.git" downstream
+    - cd downstream
+    - |
+      for attempt in 1 2 3; do
+        git fetch origin master
+        git reset --hard origin/master
+        git update-index --cacheinfo "160000,${CI_COMMIT_SHA},tool"
+        if git diff --cached --quiet; then
+          echo "${BUMP_PROJECT} already uses eometadatatool ${CI_COMMIT_SHA}"
+          exit 0
+        fi
+        git commit -m "tool bump: eometadatatool ${CI_COMMIT_SHORT_SHA}" -m "${CI_PROJECT_URL}/-/commit/${CI_COMMIT_SHA}"
+        git push origin HEAD:master && exit 0
+        echo "push to ${BUMP_PROJECT} rejected (attempt ${attempt})"
+        sleep 5
+      done
+      exit 1
+
+# subs2os -> blunck stac-brand-subscription/cdse
+bump-subs2os:
+  extends: .bump-submodule
+  resource_group: subs2os-bump
+  variables:
+    BUMP_PROJECT: stac/subs2os
+    BUMP_TOKEN: $SUBS2OS_PUSH_TOKEN
+
+# subs2stac -> waw3-2-general-01 subs2pgstac-*
+bump-subs2stac:
+  extends: .bump-submodule
+  resource_group: subs2stac-bump
+  variables:
+    BUMP_PROJECT: stac/subs2stac
+    BUMP_TOKEN: $SUBS2STAC_PUSH_TOKEN
+
+# Publish snapshots to GitHub main with an independent history.
+# GITHUB_TOKEN: protected, masked CI/CD variable with push access to the GitHub repository.
+sync-github:
+  stage: sync
+  tags:
+    - kubernetes
+  image: registry.cloudferro.com/utils/docker_cache:alpine-latest
+  resource_group: github-master-sync
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "master"'
+  variables:
+    GIT_DEPTH: "0"
+    GIT_TERMINAL_PROMPT: "0"
+  script:
+    - apk add --no-cache git
+    - |
+      MASTER_SHA=$(git ls-remote "$CI_REPOSITORY_URL" refs/heads/master | cut -f1)
+      if [ "$MASTER_SHA" != "$CI_COMMIT_SHA" ]; then
+        echo "master moved on to $MASTER_SHA; skipping outdated sync"
+        exit 0
+      fi
+    - ': "${GITHUB_TOKEN:?Set GITHUB_TOKEN in GitLab CI/CD variables}"'
+    - |
+      export GIT_ASKPASS=$(mktemp)
+      trap 'rm -f "$GIT_ASKPASS"' EXIT
+      cat > "$GIT_ASKPASS" <<'EOF'
+      #!/bin/sh
+      case "$1" in
+        *Username*) printf '%s\n' 'x-access-token' ;;
+        *Password*) printf '%s\n' "$GITHUB_TOKEN" ;;
+        *) exit 1 ;;
+      esac
+      EOF
+      chmod 700 "$GIT_ASKPASS"
+      GITHUB_URL=https://github.com/eu-cdse/eometadatatool.git
+      git -c credential.helper= fetch --no-tags "$GITHUB_URL" refs/heads/main
+      GITHUB_SHA=$(git rev-parse FETCH_HEAD)
+      TREE=$(git rev-parse "${CI_COMMIT_SHA}^{tree}")
+      export GIT_AUTHOR_NAME='GitLab CI/CD' GIT_AUTHOR_EMAIL='gitlab@cloudferro.com'
+      export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+      if git log -1 --format=%B "$GITHUB_SHA" | grep -Fxq 'GitLab snapshot: eometadatatool'; then
+        if [ "$(git rev-parse "${GITHUB_SHA}^{tree}")" = "$TREE" ]; then
+          echo 'GitHub main already contains this snapshot'
+          exit 0
+        fi
+        PARENT="-p $GITHUB_SHA"
+      elif [ "$GITHUB_SHA" = f05029b92c8d858c3eef96622ae22c149cb1a9fa ]; then
+        # Replace the previously inspected GitHub main once with a root commit.
+        PARENT=''
+      else
+        echo 'GitHub main changed or is not managed by the snapshot sync; refusing to overwrite it'
+        exit 1
+      fi
+      SNAPSHOT=$(printf 'Sync GitLab master %s\n\nGitLab snapshot: eometadatatool\n' "$CI_COMMIT_SHA" | git commit-tree "$TREE" $PARENT)
+      git -c credential.helper= push --no-follow-tags \
+        --force-with-lease="refs/heads/main:${GITHUB_SHA}" \
+        "$GITHUB_URL" "${SNAPSHOT}:refs/heads/main"

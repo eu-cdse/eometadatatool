@@ -1,0 +1,10 @@
+metadata;file;mappings;datatype
+platformShortName;static;Sentinel-2;String
+platformSerialIdentifier;*.HDR;"translate(substring(//*[local-name()='Fixed_Header']/*[local-name()='File_Name']/text(),3,1),'_','')";String
+instrumentShortName;static;aux;String
+productType;*.HDR;"//*[local-name()='Fixed_Header']/*[local-name()='File_Type']/text()";String
+beginningDateTime;*.HDR;"concat(substring-after(//*[local-name()='Validity_Period']/*[local-name()='Validity_Start']/text(),'UTC='),'Z')";DateTimeOffset
+endingDateTime;*.HDR;"concat(substring-after(//*[local-name()='Validity_Period']/*[local-name()='Validity_Stop']/text(),'UTC='),'Z')";DateTimeOffset
+processingDate;*.HDR;"concat(substring-after(//*[local-name()='Source']/*[local-name()='Creation_Date']/text(),'UTC='),'Z')";DateTimeOffset
+processingCenter;*.HDR;"translate(//*[local-name()='Source']/*[local-name()='System']/text(),'_','')";String
+processorVersion;*.HDR;"//*[local-name()='Source']/*[local-name()='Creator_Version']/text()";String

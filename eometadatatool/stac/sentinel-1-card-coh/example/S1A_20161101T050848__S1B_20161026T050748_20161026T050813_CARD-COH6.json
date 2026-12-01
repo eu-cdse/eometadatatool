@@ -1,0 +1,192 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "collection": "sentinel-1-card-coh6",
+  "id": "S1A_20161101T050848__S1B_20161026T050748_20161026T050813_CARD-COH6",
+  "properties": {
+    "created": "2018-04-01T00:00:00.000000Z",
+    "updated": "2026-03-19T21:35:50.249243Z",
+    "published": "2022-02-24T17:57:50.684259Z",
+    "eopf:origin_datetime": "2018-04-01T00:00:00.000000Z",
+    "auth:schemes": {
+      "s3": {
+        "type": "s3"
+      },
+      "oidc": {
+        "type": "openIdConnect",
+        "openIdConnectUrl": "https://identity.dataspace.copernicus.eu/auth/realms/CDSE/.well-known/openid-configuration"
+      }
+    },
+    "storage:schemes": {
+      "cdse-s3": {
+        "title": "Copernicus Data Space Ecosystem S3",
+        "description": "This endpoint provides access to EO data which is stored on the object storage of both CloudFerro Cloud and OpenTelekom Cloud (OTC). See the [documentation](https://documentation.dataspace.copernicus.eu/APIs/S3.html) for more information, including how to get credentials.",
+        "platform": "https://eodata.dataspace.copernicus.eu",
+        "requester_pays": false,
+        "type": "custom-s3",
+        "class": "hot"
+      },
+      "creodias-s3": {
+        "title": "CREODIAS S3",
+        "description": "Comprehensive Earth Observation Data (EODATA) archive offered by CREODIAS as a commercial part of CDSE, designed to provide users with access to a vast repository of satellite data without predefined quota limits.",
+        "platform": "https://eodata.cloudferro.com",
+        "requester_pays": true,
+        "type": "custom-s3",
+        "class": "hot"
+      }
+    },
+    "datetime": "2016-11-01T05:08:48.367000Z",
+    "start_datetime": "2016-11-01T05:08:48.367000Z",
+    "end_datetime": "2016-11-01T05:09:15.334000Z",
+    "platform": "sentinel-1a",
+    "constellation": "sentinel-1",
+    "instruments": [
+      "sar"
+    ],
+    "processing:level": "L2",
+    "processing:facility": "CloudFerro",
+    "product:type": "CARD-COH6",
+    "sar:frequency_band": "C",
+    "sar:center_frequency": 5.405,
+    "sar:instrument_mode": "IW",
+    "sar:polarizations": [
+      "VV",
+      "VH"
+    ],
+    "sar:observation_direction": "right",
+    "sat:platform_international_designator": "2014-016A",
+    "_private": {
+      "product_size": 752768607,
+      "product_uuid": "4e06f0be-4e01-5b48-8639-a99c10f5d7c1",
+      "product_name": "S1A_20161101T050848__S1B_20161026T050748_20161026T050813_CARD-COH6",
+      "visible": true
+    },
+    "processing:software": {
+      "eometadatatool": "260928134511+dirty"
+    },
+    "expires": "2262-01-01T00:00:00.000000Z"
+  },
+  "bbox": [
+    14.115451,
+    50.780205,
+    18.274117,
+    52.796078
+  ],
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          17.741436,
+          50.780205
+        ],
+        [
+          18.274117,
+          52.39056
+        ],
+        [
+          14.513671,
+          52.796078
+        ],
+        [
+          14.115451,
+          51.182854
+        ],
+        [
+          17.741436,
+          50.780205
+        ]
+      ]
+    ]
+  },
+  "links": [
+    {
+      "rel": "enclosure",
+      "href": "s3://eodata/Sentinel-1/SAR/CARD-COH6/2016/11/01/S1A_20161101T050848__S1B_20161026T050748_20161026T050813_CARD-COH6/",
+      "type": "application/x-directory",
+      "title": "S3 path to source directory",
+      "auth:refs": [
+        "s3"
+      ],
+      "storage:refs": [
+        "cdse-s3",
+        "creodias-s3"
+      ]
+    }
+  ],
+  "assets": {
+    "coherence": {
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Interferometric coherence",
+      "roles": [
+        "data"
+      ],
+      "bands": [
+        {
+          "name": "vv",
+          "description": "VV interferometric coherence",
+          "sar:polarizations": [
+            "VV"
+          ]
+        },
+        {
+          "name": "vh",
+          "description": "VH interferometric coherence",
+          "sar:polarizations": [
+            "VH"
+          ]
+        }
+      ],
+      "nodata": 0.0,
+      "data_type": "float32",
+      "proj:code": "EPSG:32633",
+      "description": "Per-pixel interferometric coherence (0-1) between the two input SAR acquisitions, one band per polarization channel.",
+      "file:size": 752767993,
+      "file:local_path": "S1A_20161101T050848__S1B_20161026T050748_20161026T050813_CARD-COH6/S1A_20161101T050848__S1B_20161026T050748_20161026T050813_CARD-COH6.tif",
+      "href": "s3://eodata/Sentinel-1/SAR/CARD-COH6/2016/11/01/S1A_20161101T050848__S1B_20161026T050748_20161026T050813_CARD-COH6/S1A_20161101T050848__S1B_20161026T050748_20161026T050813_CARD-COH6.tif",
+      "alternate:name": "S3",
+      "auth:refs": [
+        "s3"
+      ],
+      "storage:refs": [
+        "cdse-s3",
+        "creodias-s3"
+      ],
+      "alternate": {
+        "https": {
+          "href": "https://download.dataspace.copernicus.eu/odata/v1/Products(c1931da4-4af3-513e-94b6-33ae659f0709)/Nodes(S1A_20161101T050848__S1B_20161026T050748_20161026T050813_CARD-COH6)/Nodes(S1A_20161101T050848__S1B_20161026T050748_20161026T050813_CARD-COH6.tif)/$value",
+          "alternate:name": "HTTPS",
+          "auth:refs": [
+            "oidc"
+          ],
+          "storage:refs": []
+        }
+      },
+      "proj:shape": [
+        11381,
+        14289
+      ],
+      "proj:transform": [
+        20.0,
+        0.0,
+        439361.83972840855,
+        0.0,
+        -20.0,
+        5854162.455340722
+      ]
+    }
+  },
+  "stac_extensions": [
+    "https://cs-si.github.io/eopf-stac-extension/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/authentication/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/product/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/sar/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/sat/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/storage/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/timestamps/v1.1.0/schema.json"
+  ]
+}

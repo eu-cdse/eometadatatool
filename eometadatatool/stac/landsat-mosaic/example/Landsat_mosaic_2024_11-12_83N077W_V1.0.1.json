@@ -1,0 +1,575 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "collection": "opengeohub-landsat-bimonthly-mosaic-v1.0.1",
+  "id": "Landsat_mosaic_2024_11-12_83N077W_V1.0.1",
+  "properties": {
+    "created": "2024-11-01T00:00:00.000000Z",
+    "updated": "2026-02-27T06:35:59.676216Z",
+    "published": "2026-02-27T06:35:59.676216Z",
+    "eopf:origin_datetime": "2024-11-01T00:00:00.000000Z",
+    "auth:schemes": {
+      "s3": {
+        "type": "s3"
+      },
+      "oidc": {
+        "type": "openIdConnect",
+        "openIdConnectUrl": "https://identity.dataspace.copernicus.eu/auth/realms/CDSE/.well-known/openid-configuration"
+      }
+    },
+    "storage:schemes": {
+      "cdse-s3": {
+        "title": "Copernicus Data Space Ecosystem S3",
+        "description": "This endpoint provides access to EO data which is stored on the object storage of both CloudFerro Cloud and OpenTelekom Cloud (OTC). See the [documentation](https://documentation.dataspace.copernicus.eu/APIs/S3.html) for more information, including how to get credentials.",
+        "platform": "https://eodata.dataspace.copernicus.eu",
+        "requester_pays": false,
+        "type": "custom-s3",
+        "class": "hot"
+      },
+      "creodias-s3": {
+        "title": "CREODIAS S3",
+        "description": "Comprehensive Earth Observation Data (EODATA) archive offered by CREODIAS as a commercial part of CDSE, designed to provide users with access to a vast repository of satellite data without predefined quota limits.",
+        "platform": "https://eodata.cloudferro.com",
+        "requester_pays": true,
+        "type": "custom-s3",
+        "class": "hot"
+      }
+    },
+    "start_datetime": "2024-11-01T00:00:00.000000Z",
+    "end_datetime": "2024-12-31T23:59:59.000000Z",
+    "datetime": "2024-11-01T00:00:00.000000Z",
+    "gsd": 30,
+    "constellation": "Landsat",
+    "instruments": [
+      "TM",
+      "ETM+",
+      "OLI",
+      "TIRS"
+    ],
+    "product:type": "landsat_mosaic",
+    "proj:code": "EPSG:4326",
+    "processing:version": "1.0.1",
+    "processing:level": "L2",
+    "_private": {
+      "product_size": 37464,
+      "product_uuid": "f42b9de7-2565-4083-81a3-4274d70a0864",
+      "product_name": "Landsat_mosaic_2024_11-12_83N077W_V1.0.1",
+      "visible": true
+    },
+    "grid:code": "CDEM-N83W077",
+    "processing:software": {
+      "eometadatatool": "261109200633"
+    },
+    "expires": "2262-01-01T00:00:00.000000Z"
+  },
+  "bbox": [
+    -78.0,
+    83.0,
+    -77.0,
+    84.0
+  ],
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -78.0,
+          83.0
+        ],
+        [
+          -77.0,
+          83.0
+        ],
+        [
+          -77.0,
+          84.0
+        ],
+        [
+          -78.0,
+          84.0
+        ],
+        [
+          -78.0,
+          83.0
+        ]
+      ]
+    ]
+  },
+  "links": [
+    {
+      "rel": "enclosure",
+      "href": "s3://eodata/Global-Mosaics/Landsat/OLM_SWA_ARD2/v1/2024/11/01/Landsat_mosaic_2024_11-12_83N077W_V1.0.1/",
+      "type": "application/x-directory",
+      "title": "S3 path to source directory",
+      "auth:refs": [
+        "s3"
+      ],
+      "storage:refs": [
+        "cdse-s3",
+        "creodias-s3"
+      ]
+    }
+  ],
+  "assets": {
+    "B01": {
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Band 1",
+      "roles": [
+        "data"
+      ],
+      "data_type": "uint8",
+      "nodata": 255,
+      "raster:scale": 0.004,
+      "proj:shape": [
+        4000,
+        4000
+      ],
+      "proj:transform": [
+        0.00025,
+        0.0,
+        -78.0,
+        0.0,
+        -0.00025,
+        84.0
+      ],
+      "bands": [
+        {
+          "name": "B01",
+          "description": "Blue",
+          "eo:center_wavelength": 0.482,
+          "eo:full_width_half_max": 0.06,
+          "eo:common_name": "blue"
+        }
+      ],
+      "file:size": 4683,
+      "file:local_path": "Landsat_mosaic_2024_11-12_83N077W_V1.0.1/B01_2024.tif",
+      "href": "s3://eodata/Global-Mosaics/Landsat/OLM_SWA_ARD2/v1/2024/11/01/Landsat_mosaic_2024_11-12_83N077W_V1.0.1/B01_2024.tif",
+      "alternate:name": "S3",
+      "auth:refs": [
+        "s3"
+      ],
+      "storage:refs": [
+        "cdse-s3",
+        "creodias-s3"
+      ],
+      "alternate": {
+        "https": {
+          "href": "https://download.dataspace.copernicus.eu/odata/v1/Products(f42b9de7-2565-4083-81a3-4274d70a0864)/Nodes(Landsat_mosaic_2024_11-12_83N077W_V1.0.1)/Nodes(B01_2024.tif)/$value",
+          "alternate:name": "HTTPS",
+          "auth:refs": [
+            "oidc"
+          ],
+          "storage:refs": []
+        }
+      }
+    },
+    "B02": {
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Band 2",
+      "roles": [
+        "data"
+      ],
+      "data_type": "uint8",
+      "nodata": 255,
+      "raster:scale": 0.004,
+      "proj:shape": [
+        4000,
+        4000
+      ],
+      "proj:transform": [
+        0.00025,
+        0.0,
+        -78.0,
+        0.0,
+        -0.00025,
+        84.0
+      ],
+      "bands": [
+        {
+          "name": "B02",
+          "description": "Green",
+          "eo:center_wavelength": 0.561,
+          "eo:full_width_half_max": 0.057,
+          "eo:common_name": "green"
+        }
+      ],
+      "file:size": 4683,
+      "file:local_path": "Landsat_mosaic_2024_11-12_83N077W_V1.0.1/B02_2024.tif",
+      "href": "s3://eodata/Global-Mosaics/Landsat/OLM_SWA_ARD2/v1/2024/11/01/Landsat_mosaic_2024_11-12_83N077W_V1.0.1/B02_2024.tif",
+      "alternate:name": "S3",
+      "auth:refs": [
+        "s3"
+      ],
+      "storage:refs": [
+        "cdse-s3",
+        "creodias-s3"
+      ],
+      "alternate": {
+        "https": {
+          "href": "https://download.dataspace.copernicus.eu/odata/v1/Products(f42b9de7-2565-4083-81a3-4274d70a0864)/Nodes(Landsat_mosaic_2024_11-12_83N077W_V1.0.1)/Nodes(B02_2024.tif)/$value",
+          "alternate:name": "HTTPS",
+          "auth:refs": [
+            "oidc"
+          ],
+          "storage:refs": []
+        }
+      }
+    },
+    "B03": {
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Band 3",
+      "roles": [
+        "data"
+      ],
+      "data_type": "uint8",
+      "nodata": 255,
+      "raster:scale": 0.004,
+      "proj:shape": [
+        4000,
+        4000
+      ],
+      "proj:transform": [
+        0.00025,
+        0.0,
+        -78.0,
+        0.0,
+        -0.00025,
+        84.0
+      ],
+      "bands": [
+        {
+          "name": "B03",
+          "description": "Red",
+          "eo:center_wavelength": 0.655,
+          "eo:full_width_half_max": 0.037,
+          "eo:common_name": "red"
+        }
+      ],
+      "file:size": 4683,
+      "file:local_path": "Landsat_mosaic_2024_11-12_83N077W_V1.0.1/B03_2024.tif",
+      "href": "s3://eodata/Global-Mosaics/Landsat/OLM_SWA_ARD2/v1/2024/11/01/Landsat_mosaic_2024_11-12_83N077W_V1.0.1/B03_2024.tif",
+      "alternate:name": "S3",
+      "auth:refs": [
+        "s3"
+      ],
+      "storage:refs": [
+        "cdse-s3",
+        "creodias-s3"
+      ],
+      "alternate": {
+        "https": {
+          "href": "https://download.dataspace.copernicus.eu/odata/v1/Products(f42b9de7-2565-4083-81a3-4274d70a0864)/Nodes(Landsat_mosaic_2024_11-12_83N077W_V1.0.1)/Nodes(B03_2024.tif)/$value",
+          "alternate:name": "HTTPS",
+          "auth:refs": [
+            "oidc"
+          ],
+          "storage:refs": []
+        }
+      }
+    },
+    "B04": {
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Band 4",
+      "roles": [
+        "data"
+      ],
+      "data_type": "uint8",
+      "nodata": 255,
+      "raster:scale": 0.004,
+      "proj:shape": [
+        4000,
+        4000
+      ],
+      "proj:transform": [
+        0.00025,
+        0.0,
+        -78.0,
+        0.0,
+        -0.00025,
+        84.0
+      ],
+      "bands": [
+        {
+          "name": "B04",
+          "description": "Near Infrared",
+          "eo:center_wavelength": 0.865,
+          "eo:full_width_half_max": 0.028,
+          "eo:common_name": "nir08"
+        }
+      ],
+      "file:size": 4683,
+      "file:local_path": "Landsat_mosaic_2024_11-12_83N077W_V1.0.1/B04_2024.tif",
+      "href": "s3://eodata/Global-Mosaics/Landsat/OLM_SWA_ARD2/v1/2024/11/01/Landsat_mosaic_2024_11-12_83N077W_V1.0.1/B04_2024.tif",
+      "alternate:name": "S3",
+      "auth:refs": [
+        "s3"
+      ],
+      "storage:refs": [
+        "cdse-s3",
+        "creodias-s3"
+      ],
+      "alternate": {
+        "https": {
+          "href": "https://download.dataspace.copernicus.eu/odata/v1/Products(f42b9de7-2565-4083-81a3-4274d70a0864)/Nodes(Landsat_mosaic_2024_11-12_83N077W_V1.0.1)/Nodes(B04_2024.tif)/$value",
+          "alternate:name": "HTTPS",
+          "auth:refs": [
+            "oidc"
+          ],
+          "storage:refs": []
+        }
+      }
+    },
+    "B05": {
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Band 5",
+      "roles": [
+        "data"
+      ],
+      "data_type": "uint8",
+      "nodata": 255,
+      "raster:scale": 0.004,
+      "proj:shape": [
+        4000,
+        4000
+      ],
+      "proj:transform": [
+        0.00025,
+        0.0,
+        -78.0,
+        0.0,
+        -0.00025,
+        84.0
+      ],
+      "bands": [
+        {
+          "name": "B05",
+          "description": "Short-wave Infrared 1.6",
+          "eo:center_wavelength": 1.609,
+          "eo:full_width_half_max": 0.085,
+          "eo:common_name": "swir16"
+        }
+      ],
+      "file:size": 4683,
+      "file:local_path": "Landsat_mosaic_2024_11-12_83N077W_V1.0.1/B05_2024.tif",
+      "href": "s3://eodata/Global-Mosaics/Landsat/OLM_SWA_ARD2/v1/2024/11/01/Landsat_mosaic_2024_11-12_83N077W_V1.0.1/B05_2024.tif",
+      "alternate:name": "S3",
+      "auth:refs": [
+        "s3"
+      ],
+      "storage:refs": [
+        "cdse-s3",
+        "creodias-s3"
+      ],
+      "alternate": {
+        "https": {
+          "href": "https://download.dataspace.copernicus.eu/odata/v1/Products(f42b9de7-2565-4083-81a3-4274d70a0864)/Nodes(Landsat_mosaic_2024_11-12_83N077W_V1.0.1)/Nodes(B05_2024.tif)/$value",
+          "alternate:name": "HTTPS",
+          "auth:refs": [
+            "oidc"
+          ],
+          "storage:refs": []
+        }
+      }
+    },
+    "B06": {
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Band 6",
+      "roles": [
+        "data"
+      ],
+      "data_type": "uint8",
+      "nodata": 255,
+      "raster:scale": 0.004,
+      "proj:shape": [
+        4000,
+        4000
+      ],
+      "proj:transform": [
+        0.00025,
+        0.0,
+        -78.0,
+        0.0,
+        -0.00025,
+        84.0
+      ],
+      "bands": [
+        {
+          "name": "B06",
+          "description": "Short-wave Infrared 2.2",
+          "eo:center_wavelength": 2.201,
+          "eo:full_width_half_max": 0.187,
+          "eo:common_name": "swir22"
+        }
+      ],
+      "file:size": 4683,
+      "file:local_path": "Landsat_mosaic_2024_11-12_83N077W_V1.0.1/B06_2024.tif",
+      "href": "s3://eodata/Global-Mosaics/Landsat/OLM_SWA_ARD2/v1/2024/11/01/Landsat_mosaic_2024_11-12_83N077W_V1.0.1/B06_2024.tif",
+      "alternate:name": "S3",
+      "auth:refs": [
+        "s3"
+      ],
+      "storage:refs": [
+        "cdse-s3",
+        "creodias-s3"
+      ],
+      "alternate": {
+        "https": {
+          "href": "https://download.dataspace.copernicus.eu/odata/v1/Products(f42b9de7-2565-4083-81a3-4274d70a0864)/Nodes(Landsat_mosaic_2024_11-12_83N077W_V1.0.1)/Nodes(B06_2024.tif)/$value",
+          "alternate:name": "HTTPS",
+          "auth:refs": [
+            "oidc"
+          ],
+          "storage:refs": []
+        }
+      }
+    },
+    "B07": {
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Band 7",
+      "roles": [
+        "data"
+      ],
+      "data_type": "uint8",
+      "nodata": 255,
+      "raster:scale": 0.004,
+      "proj:shape": [
+        4000,
+        4000
+      ],
+      "proj:transform": [
+        0.00025,
+        0.0,
+        -78.0,
+        0.0,
+        -0.00025,
+        84.0
+      ],
+      "bands": [
+        {
+          "name": "B07",
+          "description": "Thermal",
+          "eo:center_wavelength": 12.005,
+          "eo:full_width_half_max": 1.01,
+          "eo:common_name": "lwir12"
+        }
+      ],
+      "file:size": 4683,
+      "file:local_path": "Landsat_mosaic_2024_11-12_83N077W_V1.0.1/B07_2024.tif",
+      "href": "s3://eodata/Global-Mosaics/Landsat/OLM_SWA_ARD2/v1/2024/11/01/Landsat_mosaic_2024_11-12_83N077W_V1.0.1/B07_2024.tif",
+      "alternate:name": "S3",
+      "auth:refs": [
+        "s3"
+      ],
+      "storage:refs": [
+        "cdse-s3",
+        "creodias-s3"
+      ],
+      "alternate": {
+        "https": {
+          "href": "https://download.dataspace.copernicus.eu/odata/v1/Products(f42b9de7-2565-4083-81a3-4274d70a0864)/Nodes(Landsat_mosaic_2024_11-12_83N077W_V1.0.1)/Nodes(B07_2024.tif)/$value",
+          "alternate:name": "HTTPS",
+          "auth:refs": [
+            "oidc"
+          ],
+          "storage:refs": []
+        }
+      }
+    },
+    "clear_sky_mask": {
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Clear sky mask",
+      "roles": [
+        "data",
+        "mask"
+      ],
+      "data_type": "uint8",
+      "nodata": 255,
+      "raster:scale": 0.004,
+      "proj:shape": [
+        4000,
+        4000
+      ],
+      "proj:transform": [
+        0.00025,
+        0.0,
+        -78.0,
+        0.0,
+        -0.00025,
+        84.0
+      ],
+      "file:size": 4683,
+      "file:local_path": "Landsat_mosaic_2024_11-12_83N077W_V1.0.1/clear_sky_mask_2024.tif",
+      "href": "s3://eodata/Global-Mosaics/Landsat/OLM_SWA_ARD2/v1/2024/11/01/Landsat_mosaic_2024_11-12_83N077W_V1.0.1/clear_sky_mask_2024.tif",
+      "alternate:name": "S3",
+      "auth:refs": [
+        "s3"
+      ],
+      "storage:refs": [
+        "cdse-s3",
+        "creodias-s3"
+      ],
+      "alternate": {
+        "https": {
+          "href": "https://download.dataspace.copernicus.eu/odata/v1/Products(f42b9de7-2565-4083-81a3-4274d70a0864)/Nodes(Landsat_mosaic_2024_11-12_83N077W_V1.0.1)/Nodes(clear_sky_mask_2024.tif)/$value",
+          "alternate:name": "HTTPS",
+          "auth:refs": [
+            "oidc"
+          ],
+          "storage:refs": []
+        }
+      }
+    },
+    "thumbnail": {
+      "type": "image/png",
+      "title": "Quicklook",
+      "roles": [
+        "thumbnail",
+        "overview"
+      ],
+      "data_type": "uint8",
+      "proj:bbox": [
+        -78,
+        83,
+        -77,
+        84
+      ],
+      "proj:code": "EPSG:4326",
+      "proj:shape": [
+        250,
+        250
+      ],
+      "alternate:name": "HTTPS",
+      "href": "https://thumbnails.dataspace.copernicus.eu/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=s3://eodata/Global-Mosaics/Landsat/OLM_SWA_ARD2/v1/2024/11/01/Landsat_mosaic_2024_11-12_83N077W_V1.0.1/&CRS=EPSG:4326&BBOX=-78,83,-77,84&WIDTH=250&HEIGHT=250&FORMAT=image/png&TRANSPARENT=false"
+    },
+    "product": {
+      "type": "application/zip",
+      "title": "Zipped product",
+      "roles": [
+        "data",
+        "metadata",
+        "archive"
+      ],
+      "file:checksum": "d50110d8eb1fb67abc44c65ccf777bcbbbf795",
+      "file:size": 39092,
+      "file:local_path": "Landsat_mosaic_2024_11-12_83N077W_V1.0.1.zip",
+      "href": "https://download.dataspace.copernicus.eu/odata/v1/Products(f42b9de7-2565-4083-81a3-4274d70a0864)/$value",
+      "auth:refs": [
+        "oidc"
+      ]
+    }
+  },
+  "stac_extensions": [
+    "https://cs-si.github.io/eopf-stac-extension/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/authentication/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/eo/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/grid/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/product/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/raster/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/storage/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/timestamps/v1.1.0/schema.json"
+  ]
+}

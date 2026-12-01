@@ -1,0 +1,629 @@
+{
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/authentication/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/product/v0.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/sat/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/storage/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json"
+  ],
+  "themes": [
+    {
+      "scheme": "https://earth.esa.int/concepts/concept_scheme/earth-topics",
+      "concepts": [
+        {
+          "id": "e4d01e03-0ef5-5b4c-b40f-2b5f49667f53",
+          "title": "Land Surface",
+          "url": "https://earth.esa.int/concept/e4d01e03-0ef5-5b4c-b40f-2b5f49667f53"
+        },
+        {
+          "id": "b7b22d64-0523-501c-90b2-ca31d5d6fd3c",
+          "title": "Land Use and Land Cover",
+          "url": "https://earth.esa.int/concept/b7b22d64-0523-501c-90b2-ca31d5d6fd3c"
+        },
+        {
+          "id": "dfd22fe3-a19f-50e7-b708-afb79e13f074",
+          "title": "Surface Radiative Properties",
+          "url": "https://earth.esa.int/concept/dfd22fe3-a19f-50e7-b708-afb79e13f074"
+        }
+      ]
+    },
+    {
+      "scheme": "https://earth.esa.int/concepts/concept_scheme/platforms",
+      "concepts": [
+        {
+          "id": "738c519f-48db-5344-bebc-030c16781c22",
+          "title": "Platform",
+          "url": "https://earth.esa.int/concept/738c519f-48db-5344-bebc-030c16781c22"
+        },
+        {
+          "id": "d3f1d937-ca2d-5e73-a1eb-f7b8b932f2ed",
+          "title": "Space-based Platform",
+          "url": "https://earth.esa.int/concept/d3f1d937-ca2d-5e73-a1eb-f7b8b932f2ed"
+        },
+        {
+          "id": "c55d6941-023c-514c-a9c4-1693c053f861",
+          "title": "Earth Observation Satellite",
+          "url": "https://earth.esa.int/concept/c55d6941-023c-514c-a9c4-1693c053f861"
+        },
+        {
+          "id": "dcff32a1-ee3b-5d69-87d9-dec58c86e174",
+          "title": "ALOS",
+          "url": "https://earth.esa.int/concept/dcff32a1-ee3b-5d69-87d9-dec58c86e174"
+        },
+        {
+          "id": "fa4e3c89-5966-5617-b2cc-f6aad122e685",
+          "title": "ALOS-1",
+          "url": "https://earth.esa.int/concept/fa4e3c89-5966-5617-b2cc-f6aad122e685"
+        },
+        {
+          "id": "a27c8ff3-03da-5139-8282-1a732358bcef",
+          "title": "Beijing",
+          "url": "https://earth.esa.int/concept/a27c8ff3-03da-5139-8282-1a732358bcef"
+        },
+        {
+          "id": "351bd289-0f54-5ba5-84ab-4156072d94b4",
+          "title": "Beijing-1",
+          "url": "https://earth.esa.int/concept/351bd289-0f54-5ba5-84ab-4156072d94b4"
+        },
+        {
+          "id": "51080430-be96-5055-bdac-17b9ed04a9fd",
+          "title": "GEOSAT",
+          "url": "https://earth.esa.int/concept/51080430-be96-5055-bdac-17b9ed04a9fd"
+        },
+        {
+          "id": "a5ddc423-fdec-5f65-acf4-51087b065cea",
+          "title": "GEOSAT-1",
+          "url": "https://earth.esa.int/concept/a5ddc423-fdec-5f65-acf4-51087b065cea"
+        },
+        {
+          "id": "cbbd01ff-0c8e-5c2f-85e9-a142e5908457",
+          "title": "GEOSAT-2",
+          "url": "https://earth.esa.int/concept/cbbd01ff-0c8e-5c2f-85e9-a142e5908457"
+        },
+        {
+          "id": "5c5e0c75-f931-553c-b44b-aceced616d25",
+          "title": "WorldView",
+          "url": "https://earth.esa.int/concept/5c5e0c75-f931-553c-b44b-aceced616d25"
+        },
+        {
+          "id": "7fa4a62e-0ae8-5fc8-b046-8c32a4d270a2",
+          "title": "WorldView-2",
+          "url": "https://earth.esa.int/concept/7fa4a62e-0ae8-5fc8-b046-8c32a4d270a2"
+        },
+        {
+          "id": "31e98fed-0159-54fd-887f-f00f3c92d6ed",
+          "title": "WorldView-3",
+          "url": "https://earth.esa.int/concept/31e98fed-0159-54fd-887f-f00f3c92d6ed"
+        },
+        {
+          "id": "bcaa58bb-44fb-59c5-8fdd-936b39a779bb",
+          "title": "FORMOSAT",
+          "url": "https://earth.esa.int/concept/bcaa58bb-44fb-59c5-8fdd-936b39a779bb"
+        },
+        {
+          "id": "a71f9674-0536-5012-ac98-1a1a03961aa4",
+          "title": "FORMOSAT-2",
+          "url": "https://earth.esa.int/concept/a71f9674-0536-5012-ac98-1a1a03961aa4"
+        },
+        {
+          "id": "63182bb1-e682-5b93-936a-517522f56241",
+          "title": "GeoEye",
+          "url": "https://earth.esa.int/concept/63182bb1-e682-5b93-936a-517522f56241"
+        },
+        {
+          "id": "44446004-f93d-57a4-837d-a7776bb5a720",
+          "title": "GeoEye-1",
+          "url": "https://earth.esa.int/concept/44446004-f93d-57a4-837d-a7776bb5a720"
+        },
+        {
+          "id": "457bf8bd-c31b-525a-ba73-7e4135c0375c",
+          "title": "IRS",
+          "url": "https://earth.esa.int/concept/457bf8bd-c31b-525a-ba73-7e4135c0375c"
+        },
+        {
+          "id": "3ea37733-9202-52b1-9bb0-592e87cdacbc",
+          "title": "IRS-P6",
+          "url": "https://earth.esa.int/concept/3ea37733-9202-52b1-9bb0-592e87cdacbc"
+        },
+        {
+          "id": "e11f3073-b183-5867-9354-dd9910ecf121",
+          "title": "IRS-R2",
+          "url": "https://earth.esa.int/concept/e11f3073-b183-5867-9354-dd9910ecf121"
+        },
+        {
+          "id": "053fba1b-c41a-55aa-b580-c9369008dc0d",
+          "title": "KOMPSAT",
+          "url": "https://earth.esa.int/concept/053fba1b-c41a-55aa-b580-c9369008dc0d"
+        },
+        {
+          "id": "8995330b-1ef7-5d00-94ef-2cdc2cb1539b",
+          "title": "NigeriaSat",
+          "url": "https://earth.esa.int/concept/8995330b-1ef7-5d00-94ef-2cdc2cb1539b"
+        },
+        {
+          "id": "bd59644c-3ad8-55b0-9288-62c091a4cd95",
+          "title": "NigeriaSat-1",
+          "url": "https://earth.esa.int/concept/bd59644c-3ad8-55b0-9288-62c091a4cd95"
+        },
+        {
+          "id": "92d6e739-e828-5fce-861a-8c51d1373a05",
+          "title": "Pleiades",
+          "url": "https://earth.esa.int/concept/92d6e739-e828-5fce-861a-8c51d1373a05"
+        },
+        {
+          "id": "f0b3f03d-a759-5c63-973c-98060e2c7ae1",
+          "title": "Pleiades-1A",
+          "url": "https://earth.esa.int/concept/f0b3f03d-a759-5c63-973c-98060e2c7ae1"
+        },
+        {
+          "id": "ccdd9f0a-cd30-5022-b7cb-499862e5cd8c",
+          "title": "Pleiades-1B",
+          "url": "https://earth.esa.int/concept/ccdd9f0a-cd30-5022-b7cb-499862e5cd8c"
+        },
+        {
+          "id": "b6726030-d6c2-5c61-896c-414d2490800f",
+          "title": "Pleiades Neo",
+          "url": "https://earth.esa.int/concept/b6726030-d6c2-5c61-896c-414d2490800f"
+        },
+        {
+          "id": "13fb2381-27a9-5bb1-b266-bf02d7894aaa",
+          "title": "PlanetScope",
+          "url": "https://earth.esa.int/concept/13fb2381-27a9-5bb1-b266-bf02d7894aaa"
+        },
+        {
+          "id": "9b33d77d-58d1-5786-aae7-b1c34e900035",
+          "title": "QuickBird",
+          "url": "https://earth.esa.int/concept/9b33d77d-58d1-5786-aae7-b1c34e900035"
+        },
+        {
+          "id": "7fb917bd-f1a7-5033-af70-8773bdc92891",
+          "title": "QuickBird-2",
+          "url": "https://earth.esa.int/concept/7fb917bd-f1a7-5033-af70-8773bdc92891"
+        },
+        {
+          "id": "96500f09-338c-5566-be55-0b234a0da96b",
+          "title": "RapidEye",
+          "url": "https://earth.esa.int/concept/96500f09-338c-5566-be55-0b234a0da96b"
+        },
+        {
+          "id": "d62a9b2d-feaa-5248-9d07-4042c7dd8988",
+          "title": "Sentinel-2",
+          "url": "https://earth.esa.int/concept/d62a9b2d-feaa-5248-9d07-4042c7dd8988"
+        },
+        {
+          "id": "9b8cd31a-a07d-5cdb-bc08-a26672561312",
+          "title": "Sentinel-2A",
+          "url": "https://earth.esa.int/concept/9b8cd31a-a07d-5cdb-bc08-a26672561312"
+        },
+        {
+          "id": "d75a762e-8a7e-5226-9278-c02df88723c8",
+          "title": "SPOT",
+          "url": "https://earth.esa.int/concept/d75a762e-8a7e-5226-9278-c02df88723c8"
+        },
+        {
+          "id": "15513272-71d8-53ef-a3c3-556d44388fce",
+          "title": "SPOT-4",
+          "url": "https://earth.esa.int/concept/15513272-71d8-53ef-a3c3-556d44388fce"
+        },
+        {
+          "id": "91d75764-3e85-53c7-8e4b-6b4d6d2ed8c9",
+          "title": "SPOT-5",
+          "url": "https://earth.esa.int/concept/91d75764-3e85-53c7-8e4b-6b4d6d2ed8c9"
+        },
+        {
+          "id": "e428bd05-cac0-56ed-bf3c-3250717fe62b",
+          "title": "SPOT-6",
+          "url": "https://earth.esa.int/concept/e428bd05-cac0-56ed-bf3c-3250717fe62b"
+        },
+        {
+          "id": "bc17f16f-c253-52c6-b2d5-486984bf0c88",
+          "title": "SPOT-7",
+          "url": "https://earth.esa.int/concept/bc17f16f-c253-52c6-b2d5-486984bf0c88"
+        },
+        {
+          "id": "20a7349a-f1db-51b6-b0e4-b8df894a4aef",
+          "title": "UK-DMC",
+          "url": "https://earth.esa.int/concept/20a7349a-f1db-51b6-b0e4-b8df894a4aef"
+        },
+        {
+          "id": "2ca430d0-eb66-5d11-a420-7fc0e4fc795c",
+          "title": "UK-DMC-1",
+          "url": "https://earth.esa.int/concept/2ca430d0-eb66-5d11-a420-7fc0e4fc795c"
+        },
+        {
+          "id": "c2b3d23d-87a5-523f-acd3-25f376236c6a",
+          "title": "UK-DMC-2",
+          "url": "https://earth.esa.int/concept/c2b3d23d-87a5-523f-acd3-25f376236c6a"
+        },
+        {
+          "id": "29210769-e87c-5450-be04-a999f187b9c4",
+          "title": "Vision-1",
+          "url": "https://earth.esa.int/concept/29210769-e87c-5450-be04-a999f187b9c4"
+        }
+      ]
+    },
+    {
+      "scheme": "https://earth.esa.int/concepts/concept_scheme/instruments",
+      "concepts": [
+        {
+          "id": "c98c8eae-7561-55de-bf01-2fb866693c14",
+          "title": "Instrument",
+          "url": "https://earth.esa.int/concept/c98c8eae-7561-55de-bf01-2fb866693c14"
+        },
+        {
+          "id": "2523e793-949e-5efa-a0f0-e7b530f4c2b0",
+          "title": "Earth Remote Sensing Instrument",
+          "url": "https://earth.esa.int/concept/2523e793-949e-5efa-a0f0-e7b530f4c2b0"
+        },
+        {
+          "id": "a3ee9435-d2cb-5f33-b9fe-1f2e97c80717",
+          "title": "Passive Remote Sensing",
+          "url": "https://earth.esa.int/concept/a3ee9435-d2cb-5f33-b9fe-1f2e97c80717"
+        },
+        {
+          "id": "ed9d7103-2eb3-54a3-8b33-91d9cc18265c",
+          "title": "Spectrometers/Radiometers",
+          "url": "https://earth.esa.int/concept/ed9d7103-2eb3-54a3-8b33-91d9cc18265c"
+        },
+        {
+          "id": "66ab957a-0434-5953-8b33-be95150a9ecb",
+          "title": "Imaging Spectrometers/Radiometers",
+          "url": "https://earth.esa.int/concept/66ab957a-0434-5953-8b33-be95150a9ecb"
+        },
+        {
+          "id": "acbc6bd6-80ac-51a1-bc4a-f6c2ec411908",
+          "title": "Photon/Optical Detectors",
+          "url": "https://earth.esa.int/concept/acbc6bd6-80ac-51a1-bc4a-f6c2ec411908"
+        },
+        {
+          "id": "764a170a-e361-5ea8-838e-e56994de69b7",
+          "title": "Cameras",
+          "url": "https://earth.esa.int/concept/764a170a-e361-5ea8-838e-e56994de69b7"
+        },
+        {
+          "id": "a361a690-aa56-5851-824d-3d34c8fe00ea",
+          "title": "AVNIR-2",
+          "url": "https://earth.esa.int/concept/a361a690-aa56-5851-824d-3d34c8fe00ea"
+        },
+        {
+          "id": "aee4648e-d5cc-5e77-8354-87f45367f1a9",
+          "title": "BGI",
+          "url": "https://earth.esa.int/concept/aee4648e-d5cc-5e77-8354-87f45367f1a9"
+        },
+        {
+          "id": "1790ceeb-0878-50e7-84f9-98926ee3abda",
+          "title": "GIS",
+          "url": "https://earth.esa.int/concept/1790ceeb-0878-50e7-84f9-98926ee3abda"
+        },
+        {
+          "id": "20d36b1d-20ec-586b-b654-9f43b89d2712",
+          "title": "HiRAIS",
+          "url": "https://earth.esa.int/concept/20d36b1d-20ec-586b-b654-9f43b89d2712"
+        },
+        {
+          "id": "231f3607-59c0-5318-a639-9fa667d04cd9",
+          "title": "HRG",
+          "url": "https://earth.esa.int/concept/231f3607-59c0-5318-a639-9fa667d04cd9"
+        },
+        {
+          "id": "1fb172a7-004d-5e6a-bb59-fa10cf791028",
+          "title": "HRV",
+          "url": "https://earth.esa.int/concept/1fb172a7-004d-5e6a-bb59-fa10cf791028"
+        },
+        {
+          "id": "50e1173a-ebaa-5eae-bb56-76fdef603968",
+          "title": "HRVIR",
+          "url": "https://earth.esa.int/concept/50e1173a-ebaa-5eae-bb56-76fdef603968"
+        },
+        {
+          "id": "a447665f-998c-55e5-a23f-3a7340fc26db",
+          "title": "LISS-3",
+          "url": "https://earth.esa.int/concept/a447665f-998c-55e5-a23f-3a7340fc26db"
+        },
+        {
+          "id": "b9e0c526-c992-55e2-af93-4dc67aa71774",
+          "title": "MSI",
+          "url": "https://earth.esa.int/concept/b9e0c526-c992-55e2-af93-4dc67aa71774"
+        },
+        {
+          "id": "ec73a747-76a7-56f1-a011-0465a3ed4a87",
+          "title": "NAOMI",
+          "url": "https://earth.esa.int/concept/ec73a747-76a7-56f1-a011-0465a3ed4a87"
+        },
+        {
+          "id": "3382d430-4373-55eb-b7cd-0f398da21773",
+          "title": "PRISM",
+          "url": "https://earth.esa.int/concept/3382d430-4373-55eb-b7cd-0f398da21773"
+        },
+        {
+          "id": "241653ab-213e-58b8-bd49-f7b8d3465502",
+          "title": "RSI",
+          "url": "https://earth.esa.int/concept/241653ab-213e-58b8-bd49-f7b8d3465502"
+        },
+        {
+          "id": "6e16341f-4d00-5196-a411-60c8666f96ec",
+          "title": "VHRI",
+          "url": "https://earth.esa.int/concept/6e16341f-4d00-5196-a411-60c8666f96ec"
+        },
+        {
+          "id": "a515a756-d838-5418-8b8c-5c1ebd158683",
+          "title": "AwiFS",
+          "url": "https://earth.esa.int/concept/a515a756-d838-5418-8b8c-5c1ebd158683"
+        },
+        {
+          "id": "5cc6eaab-0ddc-572f-a1b7-afa52ea5333d",
+          "title": "SLIM6",
+          "url": "https://earth.esa.int/concept/5cc6eaab-0ddc-572f-a1b7-afa52ea5333d"
+        }
+      ]
+    }
+  ],
+  "id": "ccm-optical",
+  "type": "Collection",
+  "title": "Copernicus Contributing Missions Optical",
+  "description": "Optical data from the Copernicus Contributing Missions (CCM) consist of high-resolution satellite imagery provided by commercial mission operators. These datasets support the Copernicus programme in areas such as land monitoring, emergency response, security, and marine environment. The imagery covers a broad spectral range and is tailored for diverse operational and analytical applications.",
+  "ceosard:type": "optical",
+  "extent": {
+    "spatial": {
+      "bbox": [[-83.711914, -35.5704748260475, 65.787712, 80.984856]]
+    },
+    "temporal": {
+      "interval": [["1998-01-19T14:44:39Z", null]]
+    }
+  },
+  "license": "other",
+  "keywords": [
+    "Copernicus",
+    "ESA",
+    "EU",
+    "Imagery",
+    "Optical",
+    "Reflectance",
+    "Satellite",
+    "CCM"
+  ],
+  "providers": [
+    {
+      "name": "ESA",
+      "roles": ["producer", "licensor"],
+      "url": "https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Copernicus_Contributing_Missions"
+    },
+    {
+      "name": "CloudFerro",
+      "roles": ["host", "processor"],
+      "url": "https://cloudferro.com/"
+    }
+  ],
+  "auth:schemes": {
+    "oidc": {
+      "type": "openIdConnect",
+      "openIdConnectUrl": "https://identity.dataspace.copernicus.eu/auth/realms/CDSE/.well-known/openid-configuration"
+    },
+    "s3": {
+      "type": "s3"
+    }
+  },
+  "storage:schemes": {
+    "cdse-s3": {
+      "title": "Copernicus Data Space Ecosystem S3",
+      "description": "This endpoint provides access to EO data which is stored on the object storage of both CloudFerro Cloud and OpenTelekom Cloud (OTC). See the [documentation](https://documentation.dataspace.copernicus.eu/APIs/S3.html) for more information, including how to get credentials.",
+      "platform": "https://eodata.dataspace.copernicus.eu",
+      "requester_pays": false,
+      "type": "custom-s3",
+      "class": "hot"
+    },
+    "creodias-s3": {
+      "title": "CREODIAS S3",
+      "description": "Comprehensive Earth Observation Data (EODATA) archive offered by CREODIAS as a commercial part of CDSE, designed to provide users with access to a vast repository of satellite data without predefined quota limits",
+      "platform": "https://eodata.cloudferro.com",
+      "requester_pays": true,
+      "type": "custom-s3",
+      "class": "hot"
+    }
+  },
+  "assets": {
+    "thumbnail": {
+      "href": "https://s3.waw3-2.cloudferro.com/swift/v1/stac-png/CCM_AIS.jpg",
+      "type": "image/jpeg",
+      "proj:code": null,
+      "proj:shape": [360, 640],
+      "roles": ["thumbnail"],
+      "title": "Copernicus Contributing Missions Optical"
+    }
+  },
+  "summaries": {
+    "constellation": [
+      "alos",
+      "beijing",
+      "dmc",
+      "geosat",
+      "worldview",
+      "formosat",
+      "geoeye",
+      "resourcesat",
+      "kompsat",
+      "nigeriasat",
+      "pleiades",
+      "planetscope",
+      "pleiades-neo",
+      "quickbird",
+      "rapideye",
+      "sentinel-2",
+      "spot",
+      "superview",
+      "triplesat",
+      "uk-dmc",
+      "vision"
+    ],
+    "gsd": [0.5, 1.5, 2, 2.5, 4, 6, 6.5, 10, 20, 23.5, 25, 30, 56, 66],
+    "instruments": [
+      "aeiss",
+      "avnir-2",
+      "awf",
+      "bgi",
+      "dem",
+      "dove",
+      "gis",
+      "hirais",
+      "hr",
+      "hrg",
+      "hrv",
+      "hrvi",
+      "hrvir",
+      "li3",
+      "msi",
+      "naomi",
+      "opt",
+      "prism",
+      "rsi",
+      "s1-imager",
+      "slim6-22",
+      "vhri",
+      "wv1",
+      "wv3"
+    ],
+    "platform": [
+      "alos-1",
+      "beijing-1",
+      "geosat-1",
+      "geosat-2",
+      "worldview-2",
+      "worldview-3",
+      "formosat2",
+      "geoeye-1",
+      "resourcesat-1",
+      "resourcesat-2",
+      "kompsat-3",
+      "kompsat-3a",
+      "nigeriasat-1",
+      "pleiades-1a",
+      "pleiades-1b",
+      "planetscope",
+      "pleiades-neo-3",
+      "pleiades-neo-4",
+      "quickbird-2",
+      "rapideye",
+      "sentinel-2a",
+      "spot-4",
+      "spot-5",
+      "spot-6",
+      "spot-7",
+      "uk-dmc1",
+      "uk-dmc2",
+      "vision-1"
+    ],
+    "processing:level": ["L1", "L2"],
+    "product:acquisition_type": ["nominal"],
+    "product:type": [
+      "A3D_DEM_18",
+      "AIS_MSP_1G",
+      "AIS_MSP_1R",
+      "AV2_OBS_3A",
+      "AWF_XA__1O",
+      "AWF_XA__3O",
+      "AWF_XA__3T",
+      "AWF_XB__1O",
+      "AWF_XB__3O",
+      "AWF_XB__3T",
+      "BGI_PM4_SO",
+      "DOV_MS_L1A",
+      "DOV_MS_L3A",
+      "GIS_MS4_OR",
+      "GIS_MS4_SO",
+      "GIS_PM4_OR",
+      "GIS_PM4_SO",
+      "HIR_I___1A",
+      "HIR_I____3",
+      "HIR_MI___3",
+      "HIR_M____3",
+      "HRG_A____3",
+      "HRG_J___1A",
+      "HRG_J____3",
+      "HRG_THX__3",
+      "HRG_T____3",
+      "HRS_MS2_1D",
+      "HRS_MS4_1B",
+      "HRS_MS4_1C",
+      "HRS_PM4_1B",
+      "HRS_PM4_1C",
+      "HRVI_I___3O",
+      "HRV_X____3",
+      "LI3_X___1O",
+      "LI3_X___3O",
+      "LI3_X___3T",
+      "MSI_IMG_1B",
+      "MSI_IMG_3A",
+      "MSI_IM__1C",
+      "NAO_BUN_1A",
+      "NAO_BUN__3",
+      "NAO_MS4_2A",
+      "NAO_MS4__3",
+      "NAO_MS__1A",
+      "NAO_MS___3",
+      "NAO_PMS__3",
+      "OPT_MS4_1B",
+      "OPT_MS4_1C",
+      "PHR_BUN_1A",
+      "PHR_BUN__3",
+      "PHR_MS__2A",
+      "PHR_MS___3",
+      "PNE_MS2__3",
+      "PSM_OB1_3A",
+      "RSI_FUS__3",
+      "S14_MS2__3",
+      "S14_MS4_2A",
+      "S14_MS4__3",
+      "SL6_22P_1R",
+      "SL6_22P_1T",
+      "SL6_22S_1R",
+      "SL6_22S_1T",
+      "VHI_MS4_1B",
+      "VHI_MS4_1C",
+      "WV1_MS4_OR",
+      "WV1_MS4_SO",
+      "WV1_PM4_OR",
+      "WV1_PM4_SO",
+      "WV1_PM8_SO",
+      "WV3_MS4_OR",
+      "WV3_MS4_SO",
+      "WV3_PM4_OR",
+      "WV3_PM4_SO"
+    ],
+    "sat:orbit_state": ["ascending", "descending"]
+  },
+  "item_assets": {
+    "Product": {
+      "title": "Zipped product",
+      "type": "application/zip",
+      "auth:refs": ["oidc"],
+      "roles": ["data", "metadata", "archive"]
+    },
+    "Circulation report": {
+      "title": "Circulation report",
+      "type": "application/xml",
+      "auth:refs": ["s3"],
+      "roles": ["metadata"],
+      "alternate:name": "S3",
+      "alternate": {
+        "https": {
+          "alternate:name": "HTTPS",
+          "auth:refs": ["oidc"],
+          "storage:refs": []
+        }
+      },
+      "storage:refs": ["cdse-s3", "creodias-s3"]
+    }
+  },
+  "links": [
+    {
+      "rel": "license",
+      "type": "application/pdf",
+      "href": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+      "title": "ESA User License for Copernicus Contributing Missions Data (PDF)"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "collection": "sentinel-2-gip-atmsad",
+  "id": "S2A_OPER_GIP_ATMSAD_MPC__20250313T000006_V20250313T143900_21000101T000000_B00",
+  "properties": {
+    "created": "2025-03-13T16:02:09.779000Z",
+    "updated": "2025-03-13T16:03:00.786111Z",
+    "published": "2025-03-13T16:03:00.786111Z",
+    "eopf:origin_datetime": "2025-03-13T16:02:09.779000Z",
+    "auth:schemes": {
+      "s3": {
+        "type": "s3"
+      },
+      "oidc": {
+        "type": "openIdConnect",
+        "openIdConnectUrl": "https://identity.dataspace.copernicus.eu/auth/realms/CDSE/.well-known/openid-configuration"
+      }
+    },
+    "storage:schemes": {
+      "cdse-s3": {
+        "title": "Copernicus Data Space Ecosystem S3",
+        "description": "This endpoint provides access to EO data which is stored on the object storage of both CloudFerro Cloud and OpenTelekom Cloud (OTC). See the [documentation](https://documentation.dataspace.copernicus.eu/APIs/S3.html) for more information, including how to get credentials.",
+        "platform": "https://eodata.dataspace.copernicus.eu",
+        "requester_pays": false,
+        "type": "custom-s3",
+        "class": "hot"
+      },
+      "creodias-s3": {
+        "title": "CREODIAS S3",
+        "description": "Comprehensive Earth Observation Data (EODATA) archive offered by CREODIAS as a commercial part of CDSE, designed to provide users with access to a vast repository of satellite data without predefined quota limits.",
+        "platform": "https://eodata.cloudferro.com",
+        "requester_pays": true,
+        "type": "custom-s3",
+        "class": "hot"
+      }
+    },
+    "datetime": "2025-03-13T14:39:00.000000Z",
+    "start_datetime": "2025-03-13T14:39:00.000000Z",
+    "end_datetime": "2100-01-01T00:00:00.000000Z",
+    "platform": "sentinel-2a",
+    "constellation": "sentinel-2",
+    "instruments": [
+      "aux"
+    ],
+    "product:type": "GIP_ATMSAD",
+    "processing:facility": "MPC",
+    "processing:datetime": "2025-03-13T00:00:06.000000Z",
+    "processing:version": "2.0",
+    "_private": {
+      "product_size": 1057,
+      "product_uuid": "84f2c5ac-0024-11f0-ba4c-fa163e75e309",
+      "product_name": "S2A_OPER_GIP_ATMSAD_MPC__20250313T000006_V20250313T143900_21000101T000000_B00",
+      "visible": true
+    },
+    "processing:software": {
+      "eometadatatool": "260908113235"
+    },
+    "expires": "2262-01-01T00:00:00.000000Z"
+  },
+  "geometry": null,
+  "links": [
+    {
+      "rel": "enclosure",
+      "href": "s3://eodata/Sentinel-2/AUX/GIP_ATMSAD/2025/03/13/S2A_OPER_GIP_ATMSAD_MPC__20250313T000006_V20250313T143900_21000101T000000_B00.TGZ/",
+      "type": "application/x-directory",
+      "title": "S3 path to source directory",
+      "auth:refs": [
+        "s3"
+      ],
+      "storage:refs": [
+        "cdse-s3",
+        "creodias-s3"
+      ]
+    },
+    {
+      "rel": "version-history",
+      "href": "https://trace.dataspace.copernicus.eu/api/v1/traces/name/S2A_OPER_GIP_ATMSAD_MPC__20250313T000006_V20250313T143900_21000101T000000_B00.zip",
+      "type": "application/json",
+      "title": "Product history record from the CDSE traceability service"
+    }
+  ],
+  "assets": {
+    "product": {
+      "type": "application/gzip",
+      "title": "Gzipped TAR archive",
+      "roles": [
+        "data",
+        "metadata",
+        "archive"
+      ],
+      "file:checksum": "d50110ebfefd1bfc11718eada02692cae50fe5",
+      "file:size": 1057,
+      "file:local_path": "S2A_OPER_GIP_ATMSAD_MPC__20250313T000006_V20250313T143900_21000101T000000_B00.TGZ",
+      "href": "https://download.dataspace.copernicus.eu/odata/v1/Products(84f2c5ac-0024-11f0-ba4c-fa163e75e309)/$value",
+      "auth:refs": [
+        "oidc"
+      ]
+    }
+  },
+  "stac_extensions": [
+    "https://cs-si.github.io/eopf-stac-extension/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/authentication/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/product/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/storage/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/timestamps/v1.1.0/schema.json"
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "collection": "era5_land_hourly_surface_pressure",
+  "id": "era5_lh_europe_1950_01_01_surface_pressure.nc",
+  "properties": {
+    "created": "1950-01-01T00:00:00.000000Z",
+    "updated": "2026-07-08T12:28:46.447947Z",
+    "published": "2026-07-08T09:43:48.128679Z",
+    "eopf:origin_datetime": "1950-01-01T00:00:00.000000Z",
+    "auth:schemes": {
+      "s3": {
+        "type": "s3"
+      },
+      "oidc": {
+        "type": "openIdConnect",
+        "openIdConnectUrl": "https://identity.dataspace.copernicus.eu/auth/realms/CDSE/.well-known/openid-configuration"
+      }
+    },
+    "storage:schemes": {
+      "cdse-s3": {
+        "title": "Copernicus Data Space Ecosystem S3",
+        "description": "This endpoint provides access to EO data which is stored on the object storage of both CloudFerro Cloud and OpenTelekom Cloud (OTC). See the [documentation](https://documentation.dataspace.copernicus.eu/APIs/S3.html) for more information, including how to get credentials.",
+        "platform": "https://eodata.dataspace.copernicus.eu",
+        "requester_pays": false,
+        "type": "custom-s3",
+        "class": "hot"
+      },
+      "creodias-s3": {
+        "title": "CREODIAS S3",
+        "description": "Comprehensive Earth Observation Data (EODATA) archive offered by CREODIAS as a commercial part of CDSE, designed to provide users with access to a vast repository of satellite data without predefined quota limits.",
+        "platform": "https://eodata.cloudferro.com",
+        "requester_pays": true,
+        "type": "custom-s3",
+        "class": "hot"
+      }
+    },
+    "datetime": "1950-01-01T00:00:00.000000Z",
+    "start_datetime": "1950-01-01T00:00:00.000000Z",
+    "end_datetime": "1950-01-01T23:59:59.999999Z",
+    "gsd": 11132.0,
+    "proj:code": "EPSG:4326",
+    "product:type": "surface_pressure",
+    "_private": {
+      "product_size": 11889243,
+      "product_uuid": "df00c54c-ff29-41ed-82c5-a395f0e088df",
+      "product_name": "era5_lh_europe_1950_01_01_surface_pressure.nc",
+      "visible": true
+    },
+    "processing:software": {
+      "eometadatatool": "260928134511+dirty"
+    },
+    "expires": "2262-01-01T00:00:00.000000Z",
+    "processing:version": "cfgrib-0.9.15.1/ecCodes-2.42.0"
+  },
+  "bbox": [
+    -31.0,
+    24.0,
+    65.0,
+    89.9999999
+  ],
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -31.0,
+          24.0
+        ],
+        [
+          65.0,
+          24.0
+        ],
+        [
+          65.0,
+          89.9999999
+        ],
+        [
+          -31.0,
+          89.9999999
+        ],
+        [
+          -31.0,
+          24.0
+        ]
+      ]
+    ]
+  },
+  "links": [
+    {
+      "rel": "enclosure",
+      "href": "s3://eodata/ERA5/era5_land_hourly/surface_pressure/1950/01/01/era5_lh_europe_1950_01_01_surface_pressure.nc/",
+      "type": "application/x-directory",
+      "title": "S3 path to source directory",
+      "auth:refs": [
+        "s3"
+      ],
+      "storage:refs": [
+        "cdse-s3",
+        "creodias-s3"
+      ]
+    },
+    {
+      "rel": "version-history",
+      "href": "https://trace.dataspace.copernicus.eu/api/v1/traces/name/era5_lh_europe_1950_01_01_surface_pressure.nc",
+      "type": "application/json",
+      "title": "Product history record from the CDSE traceability service"
+    }
+  ],
+  "assets": {
+    "sp": {
+      "type": "application/netcdf",
+      "title": "Surface pressure",
+      "roles": [
+        "data"
+      ],
+      "proj:code": "EPSG:4326",
+      "proj:shape": [
+        661,
+        961
+      ],
+      "proj:transform": [
+        0.1,
+        0.0,
+        -31.05,
+        0.0,
+        -0.1,
+        90.05
+      ],
+      "proj:bbox": [
+        -31.05,
+        23.94999999999999,
+        65.05000000000001,
+        90.05
+      ],
+      "data_type": "float32",
+      "nodata": "nan",
+      "bands": [
+        {
+          "name": "b1",
+          "description": "Surface pressure at 1950-01-01T01:00:00.000000Z"
+        },
+        {
+          "name": "b2",
+          "description": "Surface pressure at 1950-01-01T02:00:00.000000Z"
+        },
+        {
+          "name": "b3",
+          "description": "Surface pressure at 1950-01-01T03:00:00.000000Z"
+        },
+        {
+          "name": "b4",
+          "description": "Surface pressure at 1950-01-01T04:00:00.000000Z"
+        },
+        {
+          "name": "b5",
+          "description": "Surface pressure at 1950-01-01T05:00:00.000000Z"
+        },
+        {
+          "name": "b6",
+          "description": "Surface pressure at 1950-01-01T06:00:00.000000Z"
+        },
+        {
+          "name": "b7",
+          "description": "Surface pressure at 1950-01-01T07:00:00.000000Z"
+        },
+        {
+          "name": "b8",
+          "description": "Surface pressure at 1950-01-01T08:00:00.000000Z"
+        },
+        {
+          "name": "b9",
+          "description": "Surface pressure at 1950-01-01T09:00:00.000000Z"
+        },
+        {
+          "name": "b10",
+          "description": "Surface pressure at 1950-01-01T10:00:00.000000Z"
+        },
+        {
+          "name": "b11",
+          "description": "Surface pressure at 1950-01-01T11:00:00.000000Z"
+        },
+        {
+          "name": "b12",
+          "description": "Surface pressure at 1950-01-01T12:00:00.000000Z"
+        },
+        {
+          "name": "b13",
+          "description": "Surface pressure at 1950-01-01T13:00:00.000000Z"
+        },
+        {
+          "name": "b14",
+          "description": "Surface pressure at 1950-01-01T14:00:00.000000Z"
+        },
+        {
+          "name": "b15",
+          "description": "Surface pressure at 1950-01-01T15:00:00.000000Z"
+        },
+        {
+          "name": "b16",
+          "description": "Surface pressure at 1950-01-01T16:00:00.000000Z"
+        },
+        {
+          "name": "b17",
+          "description": "Surface pressure at 1950-01-01T17:00:00.000000Z"
+        },
+        {
+          "name": "b18",
+          "description": "Surface pressure at 1950-01-01T18:00:00.000000Z"
+        },
+        {
+          "name": "b19",
+          "description": "Surface pressure at 1950-01-01T19:00:00.000000Z"
+        },
+        {
+          "name": "b20",
+          "description": "Surface pressure at 1950-01-01T20:00:00.000000Z"
+        },
+        {
+          "name": "b21",
+          "description": "Surface pressure at 1950-01-01T21:00:00.000000Z"
+        },
+        {
+          "name": "b22",
+          "description": "Surface pressure at 1950-01-01T22:00:00.000000Z"
+        },
+        {
+          "name": "b23",
+          "description": "Surface pressure at 1950-01-01T23:00:00.000000Z"
+        }
+      ],
+      "file:local_path": "era5_lh_europe_1950_01_01_surface_pressure.nc",
+      "href": "s3://eodata/ERA5/era5_land_hourly/surface_pressure/1950/01/01/era5_lh_europe_1950_01_01_surface_pressure.nc",
+      "alternate:name": "S3",
+      "auth:refs": [
+        "s3"
+      ],
+      "storage:refs": [
+        "cdse-s3",
+        "creodias-s3"
+      ],
+      "alternate": {
+        "https": {
+          "href": "https://download.dataspace.copernicus.eu/odata/v1/Products(df00c54c-ff29-41ed-82c5-a395f0e088df)/Nodes(era5_lh_europe_1950_01_01_surface_pressure.nc)/$value",
+          "alternate:name": "HTTPS",
+          "auth:refs": [
+            "oidc"
+          ],
+          "storage:refs": []
+        }
+      }
+    }
+  },
+  "stac_extensions": [
+    "https://cs-si.github.io/eopf-stac-extension/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/authentication/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/product/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/storage/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/timestamps/v1.1.0/schema.json"
+  ]
+}

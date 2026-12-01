@@ -1,0 +1,227 @@
+{
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180,
+          -90,
+          180,
+          90
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2014-04-06T13:30:00.000Z",
+          null
+        ]
+      ]
+    }
+  },
+  "stac_version": "1.1.0",
+  "type": "Collection",
+  "id": "sentinel-1-aux-pp2",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/authentication/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/product/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/sat/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/storage/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json"
+  ],
+  "title": "Sentinel-1 Processor Parameters for L2 processing Auxiliary Data (AUX PP2)",
+  "description": "Contains the configuration parameters that control the IPF Level-2 (OCN) processing chain.",
+  "license": "other",
+  "assets": {
+    "thumbnail": {
+      "href": "https://s3.waw3-2.cloudferro.com/swift/v1/stac-png/S1_AUX_IPF.jpg",
+      "type": "image/jpeg",
+      "title": "Sentinel-1 Processor Parameters for L2 processing Auxiliary Data (AUX PP2) Thumbnail",
+      "roles": [
+        "thumbnail"
+      ],
+      "proj:code": null,
+      "proj:shape": [
+        360,
+        640
+      ]
+    }
+  },
+  "providers": [
+    {
+      "name": "CloudFerro",
+      "roles": [
+        "host"
+      ],
+      "url": "https://cloudferro.com/"
+    }
+  ],
+  "summaries": {
+    "platform": [
+      "sentinel-1a",
+      "sentinel-1c",
+      "sentinel-1b",
+      "sentinel-1d"
+    ],
+    "sat:platform_international_designator": [
+      "2014-016A",
+      "2024-235A",
+      "2016-025A",
+      "2025-251A"
+    ],
+    "processing:level": [
+      "L1"
+    ],
+    "product:type": [
+      "AUX_PP2"
+    ],
+    "constellation": [
+      "sentinel-1"
+    ],
+    "instruments": [
+      "aux"
+    ]
+  },
+  "keywords": [
+    "AUX",
+    "Copernicus",
+    "EC",
+    "ESA",
+    "EU",
+    "SAR",
+    "Sentinel",
+    "Sentinel-1"
+  ],
+  "item_assets": {
+    "product": {
+      "roles": [
+        "data",
+        "metadata",
+        "archive"
+      ],
+      "auth:refs": [
+        "oidc"
+      ],
+      "type": "application/zip",
+      "title": "Zipped product"
+    }
+  },
+  "themes": [
+    {
+      "scheme": "https://earth.esa.int/concepts/concept_scheme/platforms",
+      "concepts": [
+        {
+          "id": "738c519f-48db-5344-bebc-030c16781c22",
+          "title": "Platform",
+          "url": "https://earth.esa.int/concept/738c519f-48db-5344-bebc-030c16781c22"
+        },
+        {
+          "id": "d3f1d937-ca2d-5e73-a1eb-f7b8b932f2ed",
+          "title": "Space-based Platform",
+          "url": "https://earth.esa.int/concept/d3f1d937-ca2d-5e73-a1eb-f7b8b932f2ed"
+        },
+        {
+          "id": "c55d6941-023c-514c-a9c4-1693c053f861",
+          "title": "Earth Observation Satellite",
+          "url": "https://earth.esa.int/concept/c55d6941-023c-514c-a9c4-1693c053f861"
+        },
+        {
+          "id": "3f5f208d-5d56-563a-9005-d3667b1b66f7",
+          "title": "Sentinel-1",
+          "url": "https://earth.esa.int/concept/3f5f208d-5d56-563a-9005-d3667b1b66f7"
+        },
+        {
+          "id": "584f4060-c92c-52be-bd56-b077fc729ded",
+          "title": "Sentinel-1A",
+          "url": "https://earth.esa.int/concept/584f4060-c92c-52be-bd56-b077fc729ded"
+        },
+        {
+          "id": "d9a8ec2e-1269-5292-aae6-dd1db28fa371",
+          "title": "Sentinel-1B",
+          "url": "https://earth.esa.int/concept/d9a8ec2e-1269-5292-aae6-dd1db28fa371"
+        },
+        {
+          "id": "bd427795-f2f1-523e-a8eb-536af321363e",
+          "title": "Sentinel-1C",
+          "url": "https://earth.esa.int/concept/bd427795-f2f1-523e-a8eb-536af321363e"
+        },
+        {
+          "id": "e24f70f8-edcc-5289-999a-95100710652a",
+          "title": "Sentinel-1D",
+          "url": "https://earth.esa.int/concept/e24f70f8-edcc-5289-999a-95100710652a"
+        }
+      ]
+    },
+    {
+      "scheme": "https://earth.esa.int/concepts/concept_scheme/instruments",
+      "concepts": [
+        {
+          "id": "c98c8eae-7561-55de-bf01-2fb866693c14",
+          "title": "Instrument",
+          "url": "https://earth.esa.int/concept/c98c8eae-7561-55de-bf01-2fb866693c14"
+        },
+        {
+          "id": "2523e793-949e-5efa-a0f0-e7b530f4c2b0",
+          "title": "Earth Remote Sensing Instrument",
+          "url": "https://earth.esa.int/concept/2523e793-949e-5efa-a0f0-e7b530f4c2b0"
+        },
+        {
+          "id": "21c97ad3-4818-5844-afab-832cd7f1300c",
+          "title": "Active Remote Sensing",
+          "url": "https://earth.esa.int/concept/21c97ad3-4818-5844-afab-832cd7f1300c"
+        },
+        {
+          "id": "8f86e1ce-97c3-534d-b370-2692352992fe",
+          "title": "Imaging Radars",
+          "url": "https://earth.esa.int/concept/8f86e1ce-97c3-534d-b370-2692352992fe"
+        },
+        {
+          "id": "102651e0-25c8-5f48-af0a-1c10d11be181",
+          "title": "SAR",
+          "url": "https://earth.esa.int/concept/102651e0-25c8-5f48-af0a-1c10d11be181"
+        },
+        {
+          "id": "a2cb7dbe-6433-5737-9d3c-b974e6f643b2",
+          "title": "C-SAR",
+          "url": "https://earth.esa.int/concept/a2cb7dbe-6433-5737-9d3c-b974e6f643b2"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "href": "https://sentinel.esa.int/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "rel": "license",
+      "type": "application/pdf",
+      "title": "Legal notice on the use of Copernicus Sentinel Data and Service Information"
+    }
+  ],
+  "auth:schemes": {
+    "s3": {
+      "type": "s3"
+    },
+    "oidc": {
+      "openIdConnectUrl": "https://identity.dataspace.copernicus.eu/auth/realms/CDSE/.well-known/openid-configuration",
+      "type": "openIdConnect"
+    }
+  },
+  "storage:schemes": {
+    "creodias-s3": {
+      "description": "Comprehensive Earth Observation Data (EODATA) archive offered by CREODIAS as a commercial part of CDSE, designed to provide users with access to a vast repository of satellite data without predefined quota limits.",
+      "title": "CREODIAS S3",
+      "type": "custom-s3",
+      "class": "hot",
+      "platform": "https://eodata.cloudferro.com",
+      "requester_pays": true
+    },
+    "cdse-s3": {
+      "description": "This endpoint provides access to EO data which is stored on the object storage of both CloudFerro Cloud and OpenTelekom Cloud (OTC). See the [documentation](https://documentation.dataspace.copernicus.eu/APIs/S3.html) for more information, including how to get credentials.",
+      "title": "Copernicus Data Space Ecosystem S3",
+      "type": "custom-s3",
+      "class": "hot",
+      "platform": "https://eodata.dataspace.copernicus.eu",
+      "requester_pays": false
+    }
+  }
+}

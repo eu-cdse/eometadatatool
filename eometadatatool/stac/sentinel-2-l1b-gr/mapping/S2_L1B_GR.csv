@@ -1,0 +1,26 @@
+metadata;file;mappings;datatype
+platformShortName;static;SENTINEL-2;String
+instrumentShortName;static;MSI;String
+platformSerialIdentifier;Inventory_Metadata.xml;"regex-match(//*[local-name()='Satellite_Code']/text(), ""S2(.)"")";String
+productType;Inventory_Metadata.xml;//*[local-name()='File_Type']/text();String
+processingCenter;Inventory_Metadata.xml;//*[local-name()='Processing_Station']/text();String
+processingDate;Inventory_Metadata.xml;"regex-match(//*[local-name()='Generation_Time']/text(), ""UTC=(.*)"")";DateTimeOffset
+processorVersion;Inventory_Metadata.xml;//*[local-name()='File_Version']/text();String
+acquisitionStation;Inventory_Metadata.xml;//*[local-name()='Acquisition_Station']/text();String
+productGroupId;Inventory_Metadata.xml;//*[local-name()='Group_ID']/text();String
+orbitNumber;Inventory_Metadata.xml;//*[local-name()='Start_Orbit_Number']/text();Int64
+orbitDirection;Inventory_Metadata.xml;"map(//*[local-name()='Ascending_Flag']/text(), '{""true"":""ascending"",""false"":""descending"",""default"":""descending""}')";String
+cloudCover;Inventory_Metadata.xml;//*[local-name()='CloudPercentage']/text();Double
+qualityStatus;Inventory_Metadata.xml;map(//general:Quality_Info,'{"100.0":"NOMINAL","default":"DEGRADED"}');String
+coordinates;Inventory_Metadata.xml;geo_pnt2wkt(//*[local-name()='Geo_Pnt']);String
+datastripId;*_MTD_L1B_GR_*.xml;//DATASTRIP_ID/text();String
+qualityStatus;*_MTD_L1B_GR_*.xml;//DOWNLINK_PRIORITY/text();String
+beginningDateTime;*_MTD_L1B_GR_*.xml;//SENSING_TIME/text();DateTimeOffset
+endingDateTime;*_MTD_L1B_GR_*.xml;//SENSING_TIME/text();DateTimeOffset
+sun_azimuth;*_MTD_L1B_GR_*.xml;//Granule_Position/Geometric_Header/Solar_Angles/AZIMUTH_ANGLE/text();Double
+sun_elevation;*_MTD_L1B_GR_*.xml;90 - //Granule_Position/Geometric_Header/Solar_Angles/ZENITH_ANGLE;Double
+view_azimuth;*_MTD_L1B_GR_*.xml;//Granule_Position/Geometric_Header/Incidence_Angles/AZIMUTH_ANGLE/text();Double
+view_incidence_angle;*_MTD_L1B_GR_*.xml;//Granule_Position/Geometric_Header/Incidence_Angles/ZENITH_ANGLE/text();Double
+MTD_GR;manifest.safe;//dataObject[@ID='S2_Level-1B_Granule_Metadata']/byteStream/fileLocation/@href;String
+MTD_GR:size;manifest.safe;//dataObject[@ID='S2_Level-1B_Granule_Metadata']/byteStream/@size;Int64
+MTD_GR:checksum;manifest.safe;//dataObject[@ID='S2_Level-1B_Granule_Metadata']/byteStream/checksum/text();String

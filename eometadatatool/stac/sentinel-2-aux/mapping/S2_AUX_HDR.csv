@@ -1,0 +1,10 @@
+metadata;file;mappings;datatype
+platformShortName;*.HDR;"substring(//Earth_Explorer_Header/Fixed_Header/Mission/text(),1,10)";String
+platformSerialIdentifier;*.HDR;"substring(//Earth_Explorer_Header/Fixed_Header/Mission/text(),11)";String
+instrumentShortName;static;aux;String
+productType;*.HDR;"//Earth_Explorer_Header/Fixed_Header/File_Type/text()";String
+beginningDateTime;*.HDR;"concat(substring-after(//Earth_Explorer_Header/Fixed_Header/Validity_Period/Validity_Start/text(),'UTC='),'Z')";DateTimeOffset
+endingDateTime;*.HDR;"concat(substring-after(//Earth_Explorer_Header/Fixed_Header/Validity_Period/Validity_Stop/text(),'UTC='),'Z')";DateTimeOffset
+processingDate;*.HDR;"concat(substring-after(//Earth_Explorer_Header/Fixed_Header/Source/Creation_Date/text(),'UTC='),'Z')";DateTimeOffset
+processingCenter;static;CPOD;String
+processorVersion;*.HDR;"//Earth_Explorer_Header/Fixed_Header/Source/Creator_Version/text()";String

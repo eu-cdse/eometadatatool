@@ -1,0 +1,172 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "collection": "dop20-de-th",
+  "id": "dop_th_560000_5610000_rgbi",
+  "properties": {
+    "auth:schemes": {
+      "s3": {
+        "type": "s3"
+      }
+    },
+    "storage:schemes": {
+      "cdse-s3": {
+        "title": "Copernicus Data Space Ecosystem S3",
+        "description": "This endpoint provides access to EO data which is stored on the object storage of both CloudFerro Cloud and OpenTelekom Cloud (OTC). See the [documentation](https://documentation.dataspace.copernicus.eu/APIs/S3.html) for more information, including how to get credentials.",
+        "platform": "https://eodata.dataspace.copernicus.eu",
+        "requester_pays": false,
+        "type": "custom-s3",
+        "class": "hot"
+      },
+      "creodias-s3": {
+        "title": "CREODIAS S3",
+        "description": "Comprehensive Earth Observation Data (EODATA) archive offered by CREODIAS as a commercial part of CDSE, designed to provide users with access to a vast repository of satellite data without predefined quota limits.",
+        "platform": "https://eodata.cloudferro.com",
+        "requester_pays": true,
+        "type": "custom-s3",
+        "class": "hot"
+      }
+    },
+    "datetime": "2022-05-19T00:00:00.000000Z",
+    "start_datetime": "2022-05-19T00:00:00.000000Z",
+    "end_datetime": "2022-05-19T23:59:59.999999Z",
+    "gsd": 0.2,
+    "processing:level": "L1",
+    "product:type": "de_th_dop20rgbi",
+    "proj:code": "EPSG:25832",
+    "ortho:leaf_state": [
+      "unknown"
+    ],
+    "ortho:elevation_model": [
+      "surface"
+    ],
+    "mission": "202208",
+    "_private": {
+      "product_size": 1023870224,
+      "product_uuid": "7fc05943-0ccb-5dc4-a656-78c432fbf8ba",
+      "product_name": "dop_th_560000_5610000_rgbi",
+      "visible": true,
+      "source_path": "s3://eodata/codede-aerial-surveys/Thuringia_LBG/orthophotos/dop_th_560000_5610000_rgbi"
+    },
+    "processing:software": {
+      "eometadatatool": "261007094922"
+    },
+    "expires": "2262-01-01T00:00:00.000000Z"
+  },
+  "bbox": [
+    9.862645915220273,
+    50.63823815729595,
+    9.92008347010616,
+    50.68363062961693
+  ],
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          9.862645915220273,
+          50.6386706093537
+        ],
+        [
+          9.919205339818928,
+          50.63823815729595
+        ],
+        [
+          9.92008347010616,
+          50.68319748933004
+        ],
+        [
+          9.863470030354721,
+          50.68363062961693
+        ],
+        [
+          9.862645915220273,
+          50.6386706093537
+        ]
+      ]
+    ]
+  },
+  "links": [],
+  "assets": {
+    "data": {
+      "type": "image/tiff; application=geotiff",
+      "title": "Orthophoto - 0.2m",
+      "roles": [
+        "data"
+      ],
+      "bands": [
+        {
+          "name": "red",
+          "description": "Red",
+          "eo:common_name": "red"
+        },
+        {
+          "name": "green",
+          "description": "Green",
+          "eo:common_name": "green"
+        },
+        {
+          "name": "blue",
+          "description": "Blue",
+          "eo:common_name": "blue"
+        },
+        {
+          "name": "nir",
+          "description": "Near infrared",
+          "eo:common_name": "nir"
+        }
+      ],
+      "data_type": "uint8",
+      "nodata": 255,
+      "proj:shape": [
+        25000,
+        20000
+      ],
+      "proj:transform": [
+        0.2,
+        0.0,
+        561000.0,
+        0.0,
+        -0.2,
+        5615000.0
+      ],
+      "file:size": 1023870186,
+      "href": "s3://eodata/codede-aerial-surveys/Thuringia_LBG/orthophotos/dop_th_560000_5610000_rgbi.tif",
+      "auth:refs": [
+        "s3"
+      ],
+      "storage:refs": [
+        "cdse-s3",
+        "creodias-s3"
+      ]
+    },
+    "georeferencing_metadata": {
+      "type": "text/plain",
+      "title": "World file",
+      "roles": [
+        "metadata"
+      ],
+      "file:checksum": "d501107f04694835fec2e7766626f4a175ef02",
+      "file:size": 38,
+      "href": "s3://eodata/codede-aerial-surveys/Thuringia_LBG/orthophotos/dop_th_560000_5610000_rgbi.tfw",
+      "auth:refs": [
+        "s3"
+      ],
+      "storage:refs": [
+        "cdse-s3",
+        "creodias-s3"
+      ]
+    }
+  },
+  "stac_extensions": [
+    "https://stac-extensions.github.io/authentication/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/eo/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/ortho/v0.1.0/schema.json",
+    "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/product/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/storage/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/timestamps/v1.1.0/schema.json"
+  ]
+}

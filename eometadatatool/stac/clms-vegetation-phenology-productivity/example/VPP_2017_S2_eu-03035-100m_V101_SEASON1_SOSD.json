@@ -1,0 +1,238 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "collection": "clms_vpp_vpp-sosd_europe_laea_100m_yearly_v1",
+  "id": "VPP_2017_S2_eu-03035-100m_V101_SEASON1_SOSD",
+  "properties": {
+    "created": "2026-10-03T11:52:26.524719Z",
+    "updated": "2026-10-06T04:09:20.546069Z",
+    "published": "2026-10-06T04:09:20.546069Z",
+    "eopf:origin_datetime": "2026-10-03T11:52:26.524719Z",
+    "auth:schemes": {
+      "s3": {
+        "type": "s3"
+      },
+      "oidc": {
+        "type": "openIdConnect",
+        "openIdConnectUrl": "https://identity.dataspace.copernicus.eu/auth/realms/CDSE/.well-known/openid-configuration"
+      }
+    },
+    "storage:schemes": {
+      "cdse-s3": {
+        "title": "Copernicus Data Space Ecosystem S3",
+        "description": "This endpoint provides access to EO data which is stored on the object storage of both CloudFerro Cloud and OpenTelekom Cloud (OTC). See the [documentation](https://documentation.dataspace.copernicus.eu/APIs/S3.html) for more information, including how to get credentials.",
+        "platform": "https://eodata.dataspace.copernicus.eu",
+        "requester_pays": false,
+        "type": "custom-s3",
+        "class": "hot"
+      },
+      "creodias-s3": {
+        "title": "CREODIAS S3",
+        "description": "Comprehensive Earth Observation Data (EODATA) archive offered by CREODIAS as a commercial part of CDSE, designed to provide users with access to a vast repository of satellite data without predefined quota limits.",
+        "platform": "https://eodata.cloudferro.com",
+        "requester_pays": true,
+        "type": "custom-s3",
+        "class": "hot"
+      }
+    },
+    "datetime": "2017-01-01T00:00:00.000000Z",
+    "start_datetime": "2017-01-01T00:00:00.000000Z",
+    "end_datetime": "2017-12-31T23:59:59.999999Z",
+    "gsd": 100,
+    "proj:code": "EPSG:3035",
+    "product:type": "vegetation_phenology_and_productivity_parameters",
+    "processing:version": "v101",
+    "_private": {
+      "product_size": 654928786,
+      "product_uuid": "7ec62e62-47b8-41c7-836e-e255f9abccc7",
+      "product_name": "VPP_2017_S2_eu-03035-100m_V101_SEASON1_SOSD",
+      "visible": true
+    },
+    "processing:software": {
+      "eometadatatool": "260928134511+dirty"
+    },
+    "expires": "2262-01-01T00:00:00.000000Z"
+  },
+  "bbox": [
+    -56.5051419,
+    24.284177,
+    72.9061368,
+    72.6354457
+  ],
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          16.988011299999997,
+          30.8131282
+        ],
+        [
+          40.662707,
+          25.544711199999995
+        ],
+        [
+          45.816223,
+          37.09889009999999
+        ],
+        [
+          52.58345249999999,
+          46.293296
+        ],
+        [
+          61.91280410000001,
+          53.83652119999999
+        ],
+        [
+          72.9061368,
+          58.95275110000001
+        ],
+        [
+          61.0886988,
+          64.9085836
+        ],
+        [
+          46.4480464,
+          69.2260058
+        ],
+        [
+          26.732101299999997,
+          72.01248149999999
+        ],
+        [
+          6.427287199999999,
+          72.6354457
+        ],
+        [
+          -13.2242184,
+          71.3759629
+        ],
+        [
+          -31.38382079999999,
+          68.04892919999999
+        ],
+        [
+          -44.6686049,
+          63.39834630000001
+        ],
+        [
+          -56.5051419,
+          56.484652499999996
+        ],
+        [
+          -45.7790288,
+          51.715478
+        ],
+        [
+          -36.3380768,
+          44.5244852
+        ],
+        [
+          -29.292667099999992,
+          35.61243929999999
+        ],
+        [
+          -23.8259938,
+          24.284177
+        ],
+        [
+          0.5361288999999999,
+          30.581210999999993
+        ],
+        [
+          16.988011299999997,
+          30.8131282
+        ]
+      ]
+    ]
+  },
+  "links": [
+    {
+      "rel": "enclosure",
+      "href": "s3://eodata/CLMS/bio-geophysical/vegetation_phenology_and_productivity_parameters/clms_vpp_vpp-sosd_europe_laea_100m_yearly_v1/2017/01/01/VPP_2017_S2_eu-03035-100m_V101_SEASON1_SOSD/",
+      "type": "application/x-directory",
+      "title": "S3 path to source directory",
+      "auth:refs": [
+        "s3"
+      ],
+      "storage:refs": [
+        "cdse-s3",
+        "creodias-s3"
+      ]
+    },
+    {
+      "rel": "version-history",
+      "href": "https://trace.dataspace.copernicus.eu/api/v1/traces/name/VPP_2017_S2_eu-03035-100m_V101_SEASON1_SOSD",
+      "type": "application/json",
+      "title": "Product history record from the CDSE traceability service"
+    }
+  ],
+  "assets": {
+    "sosd": {
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Day of Start of Season",
+      "roles": [
+        "data"
+      ],
+      "proj:code": "EPSG:3035",
+      "proj:shape": [
+        46000,
+        65000
+      ],
+      "proj:transform": [
+        100.0,
+        0.0,
+        900000.0,
+        0.0,
+        -100.0,
+        5500000.0
+      ],
+      "proj:bbox": [
+        900000.0,
+        900000.0,
+        7400000.0,
+        5500000.0
+      ],
+      "data_type": "int16",
+      "nodata": 0,
+      "bands": [
+        {
+          "name": "sosd",
+          "description": "Day of start-of-season"
+        }
+      ],
+      "file:size": 654921257,
+      "file:local_path": "VPP_2017_S2_eu-03035-100m_V101_SEASON1_SOSD/VPP_2017_S2_eu-03035-100m_V101_s1_SOSD.tif",
+      "href": "s3://eodata/CLMS/bio-geophysical/vegetation_phenology_and_productivity_parameters/clms_vpp_vpp-sosd_europe_laea_100m_yearly_v1/2017/01/01/VPP_2017_S2_eu-03035-100m_V101_SEASON1_SOSD/VPP_2017_S2_eu-03035-100m_V101_s1_SOSD.tif",
+      "alternate:name": "S3",
+      "auth:refs": [
+        "s3"
+      ],
+      "storage:refs": [
+        "cdse-s3",
+        "creodias-s3"
+      ],
+      "alternate": {
+        "https": {
+          "href": "https://download.dataspace.copernicus.eu/odata/v1/Products(7ec62e62-47b8-41c7-836e-e255f9abccc7)/Nodes(VPP_2017_S2_eu-03035-100m_V101_SEASON1_SOSD)/Nodes(VPP_2017_S2_eu-03035-100m_V101_s1_SOSD.tif)/$value",
+          "alternate:name": "HTTPS",
+          "auth:refs": [
+            "oidc"
+          ],
+          "storage:refs": []
+        }
+      }
+    }
+  },
+  "stac_extensions": [
+    "https://cs-si.github.io/eopf-stac-extension/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/authentication/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/product/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/storage/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/timestamps/v1.1.0/schema.json"
+  ]
+}

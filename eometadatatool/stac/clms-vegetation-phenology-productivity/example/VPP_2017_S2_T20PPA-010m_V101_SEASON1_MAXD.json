@@ -1,0 +1,181 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "collection": "clms_vpp_vpp-maxd_europe_utm_10m_yearly_v1",
+  "id": "VPP_2017_S2_T20PPA-010m_V101_SEASON1_MAXD",
+  "properties": {
+    "created": "2026-10-01T12:16:40.382887Z",
+    "updated": "2026-10-01T13:33:43.459275Z",
+    "published": "2026-10-01T13:33:43.459275Z",
+    "eopf:origin_datetime": "2026-10-01T12:16:40.382887Z",
+    "auth:schemes": {
+      "s3": {
+        "type": "s3"
+      },
+      "oidc": {
+        "type": "openIdConnect",
+        "openIdConnectUrl": "https://identity.dataspace.copernicus.eu/auth/realms/CDSE/.well-known/openid-configuration"
+      }
+    },
+    "storage:schemes": {
+      "cdse-s3": {
+        "title": "Copernicus Data Space Ecosystem S3",
+        "description": "This endpoint provides access to EO data which is stored on the object storage of both CloudFerro Cloud and OpenTelekom Cloud (OTC). See the [documentation](https://documentation.dataspace.copernicus.eu/APIs/S3.html) for more information, including how to get credentials.",
+        "platform": "https://eodata.dataspace.copernicus.eu",
+        "requester_pays": false,
+        "type": "custom-s3",
+        "class": "hot"
+      },
+      "creodias-s3": {
+        "title": "CREODIAS S3",
+        "description": "Comprehensive Earth Observation Data (EODATA) archive offered by CREODIAS as a commercial part of CDSE, designed to provide users with access to a vast repository of satellite data without predefined quota limits.",
+        "platform": "https://eodata.cloudferro.com",
+        "requester_pays": true,
+        "type": "custom-s3",
+        "class": "hot"
+      }
+    },
+    "datetime": "2017-01-01T00:00:00.000000Z",
+    "start_datetime": "2017-01-01T00:00:00.000000Z",
+    "end_datetime": "2017-12-31T23:59:59.999999Z",
+    "gsd": 10,
+    "proj:code": "EPSG:32620",
+    "product:type": "vegetation_phenology_and_productivity_parameters",
+    "processing:version": "v101",
+    "grid:code": "MGRS-20PPA",
+    "_private": {
+      "product_size": 560323,
+      "product_uuid": "37ba0e7d-4370-4aee-a820-388a51ba993f",
+      "product_name": "VPP_2017_S2_T20PPA-010m_V101_SEASON1_MAXD",
+      "visible": true
+    },
+    "processing:software": {
+      "eometadatatool": "260928134511+dirty"
+    },
+    "expires": "2262-01-01T00:00:00.000000Z"
+  },
+  "bbox": [
+    -62.0760771,
+    13.4725398,
+    -61.0535953,
+    14.4710005
+  ],
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -62.0760771,
+          13.4783177
+        ],
+        [
+          -61.0619127,
+          13.4725398
+        ],
+        [
+          -61.0535953,
+          14.4647797
+        ],
+        [
+          -62.0721097,
+          14.4710005
+        ],
+        [
+          -62.0760771,
+          13.4783177
+        ]
+      ]
+    ]
+  },
+  "links": [
+    {
+      "rel": "enclosure",
+      "href": "s3://eodata/CLMS/bio-geophysical/vegetation_phenology_and_productivity_parameters/clms_vpp_vpp-maxd_europe_utm_10m_yearly_v1/2017/01/01/VPP_2017_S2_T20PPA-010m_V101_SEASON1_MAXD/",
+      "type": "application/x-directory",
+      "title": "S3 path to source directory",
+      "auth:refs": [
+        "s3"
+      ],
+      "storage:refs": [
+        "cdse-s3",
+        "creodias-s3"
+      ]
+    },
+    {
+      "rel": "version-history",
+      "href": "https://trace.dataspace.copernicus.eu/api/v1/traces/name/VPP_2017_S2_T20PPA-010m_V101_SEASON1_MAXD",
+      "type": "application/json",
+      "title": "Product history record from the CDSE traceability service"
+    }
+  ],
+  "assets": {
+    "maxd": {
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Day of Maximum of Season",
+      "roles": [
+        "data"
+      ],
+      "proj:code": "EPSG:32620",
+      "proj:shape": [
+        10980,
+        10980
+      ],
+      "proj:transform": [
+        10.0,
+        0.0,
+        600000.0,
+        0.0,
+        -10.0,
+        1600020.0
+      ],
+      "proj:bbox": [
+        600000.0,
+        1490220.0,
+        709800.0,
+        1600020.0
+      ],
+      "data_type": "int16",
+      "nodata": 0,
+      "bands": [
+        {
+          "name": "maxd",
+          "description": "Day of maximum-of-season"
+        }
+      ],
+      "file:checksum": "d50110f8e3c0ee1dba1dc6fb90e27931ab4386",
+      "file:size": 555149,
+      "file:local_path": "VPP_2017_S2_T20PPA-010m_V101_SEASON1_MAXD/VPP_2017_S2_T20PPA-010m_V101_s1_MAXD.tif",
+      "href": "s3://eodata/CLMS/bio-geophysical/vegetation_phenology_and_productivity_parameters/clms_vpp_vpp-maxd_europe_utm_10m_yearly_v1/2017/01/01/VPP_2017_S2_T20PPA-010m_V101_SEASON1_MAXD/VPP_2017_S2_T20PPA-010m_V101_s1_MAXD.tif",
+      "alternate:name": "S3",
+      "auth:refs": [
+        "s3"
+      ],
+      "storage:refs": [
+        "cdse-s3",
+        "creodias-s3"
+      ],
+      "alternate": {
+        "https": {
+          "href": "https://download.dataspace.copernicus.eu/odata/v1/Products(37ba0e7d-4370-4aee-a820-388a51ba993f)/Nodes(VPP_2017_S2_T20PPA-010m_V101_SEASON1_MAXD)/Nodes(VPP_2017_S2_T20PPA-010m_V101_s1_MAXD.tif)/$value",
+          "alternate:name": "HTTPS",
+          "auth:refs": [
+            "oidc"
+          ],
+          "storage:refs": []
+        }
+      }
+    }
+  },
+  "stac_extensions": [
+    "https://cs-si.github.io/eopf-stac-extension/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/authentication/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/grid/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/product/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/storage/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/timestamps/v1.1.0/schema.json"
+  ]
+}

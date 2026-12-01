@@ -1,0 +1,152 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "collection": "sentinel-2-l1b-gr",
+  "id": "S2A_OPER_MSI_L1B_GR_2APS_20261130T043545_S20261130T024032_D02_N05.13",
+  "properties": {
+    "created": "2026-11-30T05:01:58.614000Z",
+    "updated": "2026-11-30T05:03:28.352607Z",
+    "published": "2026-11-30T05:03:28.352607Z",
+    "eopf:origin_datetime": "2026-11-30T05:01:58.614000Z",
+    "auth:schemes": {
+      "s3": {
+        "type": "s3"
+      },
+      "oidc": {
+        "type": "openIdConnect",
+        "openIdConnectUrl": "https://identity.dataspace.copernicus.eu/auth/realms/CDSE/.well-known/openid-configuration"
+      }
+    },
+    "storage:schemes": {
+      "cdse-s3": {
+        "title": "Copernicus Data Space Ecosystem S3",
+        "description": "This endpoint provides access to EO data which is stored on the object storage of both CloudFerro Cloud and OpenTelekom Cloud (OTC). See the [documentation](https://documentation.dataspace.copernicus.eu/APIs/S3.html) for more information, including how to get credentials.",
+        "platform": "https://eodata.dataspace.copernicus.eu",
+        "requester_pays": false,
+        "type": "custom-s3",
+        "class": "hot"
+      },
+      "creodias-s3": {
+        "title": "CREODIAS S3",
+        "description": "Comprehensive Earth Observation Data (EODATA) archive offered by CREODIAS as a commercial part of CDSE, designed to provide users with access to a vast repository of satellite data without predefined quota limits.",
+        "platform": "https://eodata.cloudferro.com",
+        "requester_pays": true,
+        "type": "custom-s3",
+        "class": "hot"
+      }
+    },
+    "datetime": "2026-11-30T02:40:32.383563Z",
+    "start_datetime": "2026-11-30T02:40:32.383563Z",
+    "end_datetime": "2026-11-30T02:40:32.383563Z",
+    "platform": "sentinel-2a",
+    "constellation": "sentinel-2",
+    "instruments": [
+      "msi"
+    ],
+    "processing:level": "L1",
+    "processing:facility": "2APS",
+    "processing:datetime": "2026-11-30T04:35:45.000000Z",
+    "processing:version": "05.13",
+    "product:type": "MSI_L1B_GR",
+    "product:quality_status": "nominal",
+    "eo:cloud_cover": 99.22,
+    "sat:orbit_state": "descending",
+    "sat:absolute_orbit": 59746,
+    "sat:platform_international_designator": "2015-028A",
+    "sat:acquisition_station": "INS_",
+    "view:sun_azimuth": 174.588245559641,
+    "view:sun_elevation": 6.7876301996043935,
+    "view:azimuth": 100.401898790138,
+    "view:incidence_angle": 8.92047666790594,
+    "eopf:datastrip_id": "S2A_OPER_MSI_L1B_DS_2APS_20261130T043545_S20261130T024030_N05.13",
+    "eopf:datatake_id": "GS2A_20261130T024031_059746_N05.13",
+    "_private": {
+      "product_size": 13281280,
+      "product_uuid": "2ea226f7-89f2-4c66-8c4e-943bf53aa39f",
+      "product_name": "S2A_OPER_MSI_L1B_GR_2APS_20261130T043545_S20261130T024032_D02_N05.13",
+      "visible": true
+    },
+    "processing:software": {
+      "eometadatatool": "261113101722"
+    },
+    "expires": "2262-01-01T00:00:00.000000Z"
+  },
+  "bbox": [
+    130.896867004734,
+    61.320262647158,
+    131.51669681308,
+    61.5903955688385
+  ],
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          131.034760299764,
+          61.5903955688385
+        ],
+        [
+          130.896867004734,
+          61.3844228746343
+        ],
+        [
+          131.37578514205,
+          61.320262647158
+        ],
+        [
+          131.51669681308,
+          61.5258581593862
+        ],
+        [
+          131.034760299764,
+          61.5903955688385
+        ]
+      ]
+    ]
+  },
+  "links": [
+    {
+      "rel": "enclosure",
+      "href": "s3://eodata/Sentinel-2/MSI/MSI_L1B_GR/2026/11/30/S2A_OPER_MSI_L1B_GR_2APS_20261130T043545_S20261130T024032_D02_N05.13.tar/",
+      "type": "application/x-directory",
+      "title": "S3 path to source directory",
+      "auth:refs": [
+        "s3"
+      ],
+      "storage:refs": [
+        "cdse-s3",
+        "creodias-s3"
+      ]
+    }
+  ],
+  "assets": {
+    "Product": {
+      "type": "application/zip",
+      "title": "Zipped product",
+      "roles": [
+        "data",
+        "metadata",
+        "archive"
+      ],
+      "file:checksum": "d50110a3b38dec644d86318b5fecec93005e07",
+      "file:size": 13281280,
+      "file:local_path": "S2A_OPER_MSI_L1B_GR_2APS_20261130T043545_S20261130T024032_D02_N05.13.tar",
+      "href": "https://download.dataspace.copernicus.eu/odata/v1/Products(2ea226f7-89f2-4c66-8c4e-943bf53aa39f)/$value",
+      "auth:refs": [
+        "oidc"
+      ]
+    }
+  },
+  "stac_extensions": [
+    "https://cs-si.github.io/eopf-stac-extension/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/authentication/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/eo/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/product/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/sat/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/storage/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/timestamps/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/view/v1.1.0/schema.json"
+  ]
+}

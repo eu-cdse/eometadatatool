@@ -1,0 +1,181 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "collection": "clms_vpp_vpp-lslope_europe_laea_10m_yearly_v1",
+  "id": "VPP_2017_S2_E09N27-03035-010m_V101_SEASON1_LSLOPE",
+  "properties": {
+    "created": "2026-10-01T12:22:27.170803Z",
+    "updated": "2026-10-01T13:24:01.768544Z",
+    "published": "2026-10-01T13:24:01.768544Z",
+    "eopf:origin_datetime": "2026-10-01T12:22:27.170803Z",
+    "auth:schemes": {
+      "s3": {
+        "type": "s3"
+      },
+      "oidc": {
+        "type": "openIdConnect",
+        "openIdConnectUrl": "https://identity.dataspace.copernicus.eu/auth/realms/CDSE/.well-known/openid-configuration"
+      }
+    },
+    "storage:schemes": {
+      "cdse-s3": {
+        "title": "Copernicus Data Space Ecosystem S3",
+        "description": "This endpoint provides access to EO data which is stored on the object storage of both CloudFerro Cloud and OpenTelekom Cloud (OTC). See the [documentation](https://documentation.dataspace.copernicus.eu/APIs/S3.html) for more information, including how to get credentials.",
+        "platform": "https://eodata.dataspace.copernicus.eu",
+        "requester_pays": false,
+        "type": "custom-s3",
+        "class": "hot"
+      },
+      "creodias-s3": {
+        "title": "CREODIAS S3",
+        "description": "Comprehensive Earth Observation Data (EODATA) archive offered by CREODIAS as a commercial part of CDSE, designed to provide users with access to a vast repository of satellite data without predefined quota limits.",
+        "platform": "https://eodata.cloudferro.com",
+        "requester_pays": true,
+        "type": "custom-s3",
+        "class": "hot"
+      }
+    },
+    "datetime": "2017-01-01T00:00:00.000000Z",
+    "start_datetime": "2017-01-01T00:00:00.000000Z",
+    "end_datetime": "2017-12-31T23:59:59.999999Z",
+    "gsd": 10,
+    "proj:code": "EPSG:3035",
+    "product:type": "vegetation_phenology_and_productivity_parameters",
+    "processing:version": "v101",
+    "_private": {
+      "product_size": 2682335,
+      "product_uuid": "bfb6e56a-f91a-42a9-bfc8-f2cb39f816d9",
+      "product_name": "VPP_2017_S2_E09N27-03035-010m_V101_SEASON1_LSLOPE",
+      "visible": true
+    },
+    "processing:software": {
+      "eometadatatool": "260928134511+dirty"
+    },
+    "expires": "2262-01-01T00:00:00.000000Z"
+  },
+  "bbox": [
+    -31.9004047,
+    38.678776,
+    -30.31475,
+    39.9106471
+  ],
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -31.345018,
+          38.678776
+        ],
+        [
+          -30.31475,
+          39.1512461
+        ],
+        [
+          -30.863786,
+          39.9106471
+        ],
+        [
+          -31.9004047,
+          39.431576
+        ],
+        [
+          -31.345018,
+          38.678776
+        ]
+      ]
+    ]
+  },
+  "links": [
+    {
+      "rel": "enclosure",
+      "href": "s3://eodata/CLMS/bio-geophysical/vegetation_phenology_and_productivity_parameters/clms_vpp_vpp-lslope_europe_laea_10m_yearly_v1/2017/01/01/VPP_2017_S2_E09N27-03035-010m_V101_SEASON1_LSLOPE/",
+      "type": "application/x-directory",
+      "title": "S3 path to source directory",
+      "auth:refs": [
+        "s3"
+      ],
+      "storage:refs": [
+        "cdse-s3",
+        "creodias-s3"
+      ]
+    },
+    {
+      "rel": "version-history",
+      "href": "https://trace.dataspace.copernicus.eu/api/v1/traces/name/VPP_2017_S2_E09N27-03035-010m_V101_SEASON1_LSLOPE",
+      "type": "application/json",
+      "title": "Product history record from the CDSE traceability service"
+    }
+  ],
+  "assets": {
+    "lslope": {
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Slope of Green-up Period",
+      "roles": [
+        "data"
+      ],
+      "proj:code": "EPSG:3035",
+      "proj:shape": [
+        10000,
+        10000
+      ],
+      "proj:transform": [
+        10.0,
+        0.0,
+        900000.0,
+        0.0,
+        -10.0,
+        2800000.0
+      ],
+      "proj:bbox": [
+        900000.0,
+        2700000.0,
+        1000000.0,
+        2800000.0
+      ],
+      "data_type": "int16",
+      "nodata": -32768,
+      "raster:scale": 0.0001,
+      "bands": [
+        {
+          "name": "lslope",
+          "description": "Slope of the greenup period"
+        }
+      ],
+      "file:checksum": "d501107c9ffb9aeb7089a0c2268068912aee3c",
+      "file:size": 2679347,
+      "file:local_path": "VPP_2017_S2_E09N27-03035-010m_V101_SEASON1_LSLOPE/VPP_2017_S2_E09N27-03035-010m_V101_s1_LSLOPE.tif",
+      "href": "s3://eodata/CLMS/bio-geophysical/vegetation_phenology_and_productivity_parameters/clms_vpp_vpp-lslope_europe_laea_10m_yearly_v1/2017/01/01/VPP_2017_S2_E09N27-03035-010m_V101_SEASON1_LSLOPE/VPP_2017_S2_E09N27-03035-010m_V101_s1_LSLOPE.tif",
+      "alternate:name": "S3",
+      "auth:refs": [
+        "s3"
+      ],
+      "storage:refs": [
+        "cdse-s3",
+        "creodias-s3"
+      ],
+      "alternate": {
+        "https": {
+          "href": "https://download.dataspace.copernicus.eu/odata/v1/Products(bfb6e56a-f91a-42a9-bfc8-f2cb39f816d9)/Nodes(VPP_2017_S2_E09N27-03035-010m_V101_SEASON1_LSLOPE)/Nodes(VPP_2017_S2_E09N27-03035-010m_V101_s1_LSLOPE.tif)/$value",
+          "alternate:name": "HTTPS",
+          "auth:refs": [
+            "oidc"
+          ],
+          "storage:refs": []
+        }
+      }
+    }
+  },
+  "stac_extensions": [
+    "https://cs-si.github.io/eopf-stac-extension/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/authentication/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/product/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/raster/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/storage/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/timestamps/v1.1.0/schema.json"
+  ]
+}

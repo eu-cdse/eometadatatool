@@ -1,0 +1,318 @@
+{
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/authentication/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/contacts/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/product/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/raster/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/storage/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json"
+  ],
+  "id": "clms_vpp_vpp-rslope_europe_laea_10m_yearly_v1",
+  "type": "Collection",
+  "title": "CLMS Slope of the Green-down Period (RSLOPE) Europe LAEA 10m yearly V1 (COG)",
+  "description": "Provides the slope of the green-down period, describing the rate of decrease of the Plant Phenology Index (PPI) at the end of the growing season. It is part of the Copernicus Land Monitoring Service High Resolution Vegetation Phenology and Productivity (HR-VPP) product suite, derived yearly from the Seasonal Trajectories Plant Phenology Index (ST-PPI) for up to two growing seasons per pixel (season 1, season 2), assigned to the year of the date of their maximum value. Yearly estimates are available over the EEA39 countries and the UK in the pan-European LAEA grid at 10 m spatial resolution from 2017 to the present.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -31.9004047,
+          27.0428315,
+          46.1948663,
+          72.2157385
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2017-01-01T00:00:00.000Z",
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "keywords": [
+    "Copernicus",
+    "CLMS",
+    "RSLOPE",
+    "Slope of the Green-down Period",
+    "vegetation phenology",
+    "Europe",
+    "yearly",
+    "10m",
+    "Sentinel-2"
+  ],
+  "providers": [
+    {
+      "name": "CloudFerro",
+      "roles": [
+        "host"
+      ],
+      "url": "https://cloudferro.com/"
+    },
+    {
+      "name": "European Environment Agency",
+      "roles": [
+        "licensor"
+      ],
+      "url": "https://www.eea.europa.eu/"
+    },
+    {
+      "name": "VITO",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://vito.be/"
+    }
+  ],
+  "assets": {
+    "thumbnail": {
+      "href": "https://s3.waw3-2.cloudferro.com/swift/v1/stac-png/CLMS_VPP_RSLOPE.jpeg",
+      "type": "image/jpeg",
+      "title": "CLMS Slope of the Green-down Period (RSLOPE) Europe LAEA 10m yearly V1 (COG) Thumbnail",
+      "roles": [
+        "thumbnail"
+      ],
+      "proj:code": null,
+      "proj:shape": [
+        360,
+        640
+      ]
+    }
+  },
+  "summaries": {
+    "product:type": [
+      "vegetation_phenology_and_productivity_parameters"
+    ],
+    "gsd": [
+      10.0
+    ],
+    "proj:code": [
+      "EPSG:3035"
+    ],
+    "processing:version": [
+      "v101"
+    ],
+    "proj:shape": [
+      10000,
+      10000
+    ]
+  },
+  "item_assets": {
+    "rslope": {
+      "alternate:name": "S3",
+      "roles": [
+        "data"
+      ],
+      "alternate": {
+        "https": {
+          "alternate:name": "HTTPS",
+          "auth:refs": [
+            "oidc"
+          ],
+          "storage:refs": []
+        }
+      },
+      "nodata": -32768,
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Slope of Green-down Period",
+      "bands": [
+        {
+          "name": "rslope",
+          "description": "Slope of the greendown period"
+        }
+      ],
+      "storage:refs": [
+        "cdse-s3",
+        "creodias-s3"
+      ],
+      "raster:scale": 0.0001,
+      "data_type": "int16",
+      "auth:refs": [
+        "s3"
+      ]
+    }
+  },
+  "themes": [
+    {
+      "scheme": "https://earth.esa.int/concepts/concept_scheme/earth-topics",
+      "concepts": [
+        {
+          "id": "e4d01e03-0ef5-5b4c-b40f-2b5f49667f53",
+          "title": "Land Surface",
+          "url": "https://earth.esa.int/concept/e4d01e03-0ef5-5b4c-b40f-2b5f49667f53"
+        },
+        {
+          "id": "b7b22d64-0523-501c-90b2-ca31d5d6fd3c",
+          "title": "Land Use and Land Cover",
+          "url": "https://earth.esa.int/concept/b7b22d64-0523-501c-90b2-ca31d5d6fd3c"
+        },
+        {
+          "id": "bbe13d71-bea9-55c2-9b65-a24043c35937",
+          "title": "Agriculture",
+          "url": "https://earth.esa.int/concept/bbe13d71-bea9-55c2-9b65-a24043c35937"
+        },
+        {
+          "id": "83c765cc-3e53-58d6-b64b-a9fa582254b7",
+          "title": "Plant Phenology",
+          "url": "https://earth.esa.int/concept/83c765cc-3e53-58d6-b64b-a9fa582254b7"
+        },
+        {
+          "id": "5ff2bf3e-a8da-5aa5-81d2-f801ae6454af",
+          "title": "Biosphere",
+          "url": "https://earth.esa.int/concept/5ff2bf3e-a8da-5aa5-81d2-f801ae6454af"
+        },
+        {
+          "id": "3bf4cc22-5dad-5652-8575-8347564c4a0c",
+          "title": "Vegetation",
+          "url": "https://earth.esa.int/concept/3bf4cc22-5dad-5652-8575-8347564c4a0c"
+        }
+      ]
+    },
+    {
+      "scheme": "https://earth.esa.int/concepts/concept_scheme/platforms",
+      "concepts": [
+        {
+          "id": "738c519f-48db-5344-bebc-030c16781c22",
+          "title": "Platform",
+          "url": "https://earth.esa.int/concept/738c519f-48db-5344-bebc-030c16781c22"
+        },
+        {
+          "id": "d3f1d937-ca2d-5e73-a1eb-f7b8b932f2ed",
+          "title": "Space-based Platform",
+          "url": "https://earth.esa.int/concept/d3f1d937-ca2d-5e73-a1eb-f7b8b932f2ed"
+        },
+        {
+          "id": "c55d6941-023c-514c-a9c4-1693c053f861",
+          "title": "Earth Observation Satellite",
+          "url": "https://earth.esa.int/concept/c55d6941-023c-514c-a9c4-1693c053f861"
+        },
+        {
+          "id": "d62a9b2d-feaa-5248-9d07-4042c7dd8988",
+          "title": "Sentinel-2",
+          "url": "https://earth.esa.int/concept/d62a9b2d-feaa-5248-9d07-4042c7dd8988"
+        }
+      ]
+    },
+    {
+      "scheme": "https://earth.esa.int/concepts/concept_scheme/instruments",
+      "concepts": [
+        {
+          "id": "c98c8eae-7561-55de-bf01-2fb866693c14",
+          "title": "Instrument",
+          "url": "https://earth.esa.int/concept/c98c8eae-7561-55de-bf01-2fb866693c14"
+        },
+        {
+          "id": "2523e793-949e-5efa-a0f0-e7b530f4c2b0",
+          "title": "Earth Remote Sensing Instrument",
+          "url": "https://earth.esa.int/concept/2523e793-949e-5efa-a0f0-e7b530f4c2b0"
+        },
+        {
+          "id": "a3ee9435-d2cb-5f33-b9fe-1f2e97c80717",
+          "title": "Passive Remote Sensing",
+          "url": "https://earth.esa.int/concept/a3ee9435-d2cb-5f33-b9fe-1f2e97c80717"
+        },
+        {
+          "id": "ed9d7103-2eb3-54a3-8b33-91d9cc18265c",
+          "title": "Spectrometers/Radiometers",
+          "url": "https://earth.esa.int/concept/ed9d7103-2eb3-54a3-8b33-91d9cc18265c"
+        },
+        {
+          "id": "66ab957a-0434-5953-8b33-be95150a9ecb",
+          "title": "Imaging Spectrometers/Radiometers",
+          "url": "https://earth.esa.int/concept/66ab957a-0434-5953-8b33-be95150a9ecb"
+        },
+        {
+          "id": "b9e0c526-c992-55e2-af93-4dc67aa71774",
+          "title": "MSI",
+          "url": "https://earth.esa.int/concept/b9e0c526-c992-55e2-af93-4dc67aa71774"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "href": "https://land.copernicus.eu/en/data-policy",
+      "rel": "license",
+      "title": "Data policy for Copernicus Land Monitoring Service products and services",
+      "type": "text/html"
+    },
+    {
+      "rel": "about",
+      "href": "https://land.copernicus.eu/en/products/vegetation/high-resolution-slope-of-green-down-period",
+      "type": "text/html",
+      "title": "Product page"
+    }
+  ],
+  "bands": [
+    {
+      "name": "rslope",
+      "description": "Slope of the greendown period"
+    }
+  ],
+  "auth:schemes": {
+    "s3": {
+      "type": "s3"
+    },
+    "oidc": {
+      "openIdConnectUrl": "https://identity.dataspace.copernicus.eu/auth/realms/CDSE/.well-known/openid-configuration",
+      "type": "openIdConnect"
+    }
+  },
+  "storage:schemes": {
+    "creodias-s3": {
+      "description": "Comprehensive Earth Observation Data (EODATA) archive offered by CREODIAS as a commercial part of CDSE, designed to provide users with access to a vast repository of satellite data without predefined quota limits.",
+      "title": "CREODIAS S3",
+      "type": "custom-s3",
+      "class": "hot",
+      "platform": "https://eodata.cloudferro.com",
+      "requester_pays": true
+    },
+    "cdse-s3": {
+      "description": "This endpoint provides access to EO data which is stored on the object storage of both CloudFerro Cloud and OpenTelekom Cloud (OTC). See the [documentation](https://documentation.dataspace.copernicus.eu/APIs/S3.html) for more information, including how to get credentials.",
+      "title": "Copernicus Data Space Ecosystem S3",
+      "type": "custom-s3",
+      "class": "hot",
+      "platform": "https://eodata.dataspace.copernicus.eu",
+      "requester_pays": false
+    }
+  },
+  "contacts": [
+    {
+      "name": "Copernicus Land Monitoring Service",
+      "organization": "European Environment Agency",
+      "roles": [
+        "producer"
+      ],
+      "emails": [
+        {
+          "value": "copernicus@eea.europa.eu",
+          "roles": [
+            "contact point"
+          ]
+        }
+      ],
+      "phones": [
+        {
+          "value": "+4533367100",
+          "roles": [
+            "contact point"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "href": "https://land.copernicus.eu/",
+          "rel": "about",
+          "type": "text/html",
+          "title": "Homepage of the Copernicus Land Monitoring Service"
+        }
+      ]
+    }
+  ]
+}

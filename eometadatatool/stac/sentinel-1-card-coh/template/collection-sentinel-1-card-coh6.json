@@ -1,0 +1,322 @@
+{
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/authentication/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/product/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/sar/v1.3.1/schema.json",
+    "https://stac-extensions.github.io/sat/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/storage/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json"
+  ],
+  "id": "sentinel-1-card-coh6",
+  "type": "Collection",
+  "title": "Sentinel-1 Analysis Ready Data - Coherence 6-day (CARD-COH6)",
+  "description": "Analysis Ready Data derived from pairs of Sentinel-1 GRD acquisitions 6 days apart over the same area, from different sensors: the interferometric coherence between the two acquisitions, representing the similarity of phase between the two SAR images, computed with the ESA SNAP Graph Processing Tool and terrain-corrected using a Copernicus DEM. Ground range coordinates represent the slant range coordinates projected onto the ellipsoid of the Earth. Multi-look processing gives the product an approximately square spatial resolution and pixel spacing, which helps reduce speckle; for IW and EW products this is performed per burst, with all sub-swath bursts then merged into a single continuous coherence image per polarization channel. Each product is delivered as a Cloud-Optimized GeoTIFF, one band per polarization channel (VV/VH or HH/HV depending on the acquisition), with coherence values ranging from 0 (no coherence) to 1 (full coherence).",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -138.618652,
+          -76.624107,
+          154.738632,
+          84.464981
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2016-09-26T17:06:26.287Z",
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "keywords": [
+    "ARD",
+    "Coherence",
+    "C-Band",
+    "CARD-COH",
+    "CARD-COH6",
+    "Copernicus",
+    "InSAR",
+    "SAR",
+    "Sentinel",
+    "Sentinel-1"
+  ],
+  "assets": {
+    "thumbnail": {
+      "href": "https://s3.waw3-2.cloudferro.com/swift/v1/stac-png/S1_CARD_COH.jpg",
+      "type": "image/jpeg",
+      "title": "Sentinel-1 Analysis Ready Data - Coherence 6-day (CARD-COH6)",
+      "roles": [
+        "thumbnail"
+      ],
+      "proj:code": null,
+      "proj:shape": [
+        360,
+        640
+      ]
+    }
+  },
+  "providers": [
+    {
+      "name": "CloudFerro",
+      "roles": [
+        "host",
+        "processor"
+      ],
+      "url": "https://cloudferro.com/"
+    }
+  ],
+  "summaries": {
+    "sar:instrument_mode": [
+      "IW"
+    ],
+    "platform": [
+      "sentinel-1a",
+      "sentinel-1b",
+      "sentinel-1c",
+      "sentinel-1d"
+    ],
+    "sat:platform_international_designator": [
+      "2014-016A",
+      "2016-025A",
+      "2024-235A",
+      "2025-251A"
+    ],
+    "sar:frequency_band": [
+      "C"
+    ],
+    "sar:observation_direction": [
+      "right"
+    ],
+    "processing:level": [
+      "L2"
+    ],
+    "product:type": [
+      "CARD-COH6"
+    ],
+    "constellation": [
+      "sentinel-1"
+    ],
+    "instruments": [
+      "sar"
+    ],
+    "sar:polarizations": [
+      "VH",
+      "VV",
+      "HH",
+      "HV"
+    ],
+    "sar:center_frequency": [
+      5.405
+    ],
+    "sat:orbit_state": [
+      "ascending",
+      "descending"
+    ],
+    "product:timeliness_category": [
+      "NRT-3h",
+      "Fast-24h"
+    ],
+    "product:timeliness": [
+      "PT3H",
+      "PT24H"
+    ]
+  },
+  "item_assets": {
+    "coherence": {
+      "alternate:name": "S3",
+      "roles": [
+        "data"
+      ],
+      "description": "Per-pixel interferometric coherence (0-1) between the two input SAR acquisitions, one band per polarization channel.",
+      "alternate": {
+        "https": {
+          "alternate:name": "HTTPS",
+          "auth:refs": [
+            "oidc"
+          ],
+          "storage:refs": []
+        }
+      },
+      "nodata": 0.0,
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Interferometric coherence",
+      "bands": [
+        {
+          "name": "vv",
+          "description": "VV interferometric coherence",
+          "sar:polarizations": [
+            "VV"
+          ]
+        },
+        {
+          "name": "vh",
+          "description": "VH interferometric coherence",
+          "sar:polarizations": [
+            "VH"
+          ]
+        },
+        {
+          "name": "hh",
+          "description": "HH interferometric coherence",
+          "sar:polarizations": [
+            "HH"
+          ]
+        },
+        {
+          "name": "hv",
+          "description": "HV interferometric coherence",
+          "sar:polarizations": [
+            "HV"
+          ]
+        }
+      ],
+      "storage:refs": [
+        "cdse-s3",
+        "creodias-s3"
+      ],
+      "data_type": "float32",
+      "auth:refs": [
+        "s3"
+      ]
+    }
+  },
+  "themes": [
+    {
+      "scheme": "https://earth.esa.int/concepts/concept_scheme/earth-topics",
+      "concepts": [
+        {
+          "id": "e4d01e03-0ef5-5b4c-b40f-2b5f49667f53",
+          "title": "Land Surface",
+          "url": "https://earth.esa.int/concept/e4d01e03-0ef5-5b4c-b40f-2b5f49667f53"
+        },
+        {
+          "id": "b7b22d64-0523-501c-90b2-ca31d5d6fd3c",
+          "title": "Land Use and Land Cover",
+          "url": "https://earth.esa.int/concept/b7b22d64-0523-501c-90b2-ca31d5d6fd3c"
+        }
+      ]
+    },
+    {
+      "scheme": "https://earth.esa.int/concepts/concept_scheme/platforms",
+      "concepts": [
+        {
+          "id": "738c519f-48db-5344-bebc-030c16781c22",
+          "title": "Platform",
+          "url": "https://earth.esa.int/concept/738c519f-48db-5344-bebc-030c16781c22"
+        },
+        {
+          "id": "d3f1d937-ca2d-5e73-a1eb-f7b8b932f2ed",
+          "title": "Space-based Platform",
+          "url": "https://earth.esa.int/concept/d3f1d937-ca2d-5e73-a1eb-f7b8b932f2ed"
+        },
+        {
+          "id": "c55d6941-023c-514c-a9c4-1693c053f861",
+          "title": "Earth Observation Satellite",
+          "url": "https://earth.esa.int/concept/c55d6941-023c-514c-a9c4-1693c053f861"
+        },
+        {
+          "id": "3f5f208d-5d56-563a-9005-d3667b1b66f7",
+          "title": "Sentinel-1",
+          "url": "https://earth.esa.int/concept/3f5f208d-5d56-563a-9005-d3667b1b66f7"
+        },
+        {
+          "id": "584f4060-c92c-52be-bd56-b077fc729ded",
+          "title": "Sentinel-1A",
+          "url": "https://earth.esa.int/concept/584f4060-c92c-52be-bd56-b077fc729ded"
+        },
+        {
+          "id": "d9a8ec2e-1269-5292-aae6-dd1db28fa371",
+          "title": "Sentinel-1B",
+          "url": "https://earth.esa.int/concept/d9a8ec2e-1269-5292-aae6-dd1db28fa371"
+        },
+        {
+          "id": "bd427795-f2f1-523e-a8eb-536af321363e",
+          "title": "Sentinel-1C",
+          "url": "https://earth.esa.int/concept/bd427795-f2f1-523e-a8eb-536af321363e"
+        },
+        {
+          "id": "e24f70f8-edcc-5289-999a-95100710652a",
+          "title": "Sentinel-1D",
+          "url": "https://earth.esa.int/concept/e24f70f8-edcc-5289-999a-95100710652a"
+        }
+      ]
+    },
+    {
+      "scheme": "https://earth.esa.int/concepts/concept_scheme/instruments",
+      "concepts": [
+        {
+          "id": "c98c8eae-7561-55de-bf01-2fb866693c14",
+          "title": "Instrument",
+          "url": "https://earth.esa.int/concept/c98c8eae-7561-55de-bf01-2fb866693c14"
+        },
+        {
+          "id": "2523e793-949e-5efa-a0f0-e7b530f4c2b0",
+          "title": "Earth Remote Sensing Instrument",
+          "url": "https://earth.esa.int/concept/2523e793-949e-5efa-a0f0-e7b530f4c2b0"
+        },
+        {
+          "id": "21c97ad3-4818-5844-afab-832cd7f1300c",
+          "title": "Active Remote Sensing",
+          "url": "https://earth.esa.int/concept/21c97ad3-4818-5844-afab-832cd7f1300c"
+        },
+        {
+          "id": "8f86e1ce-97c3-534d-b370-2692352992fe",
+          "title": "Imaging Radars",
+          "url": "https://earth.esa.int/concept/8f86e1ce-97c3-534d-b370-2692352992fe"
+        },
+        {
+          "id": "102651e0-25c8-5f48-af0a-1c10d11be181",
+          "title": "SAR",
+          "url": "https://earth.esa.int/concept/102651e0-25c8-5f48-af0a-1c10d11be181"
+        },
+        {
+          "id": "a2cb7dbe-6433-5737-9d3c-b974e6f643b2",
+          "title": "C-SAR",
+          "url": "https://earth.esa.int/concept/a2cb7dbe-6433-5737-9d3c-b974e6f643b2"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "href": "https://sentinel.esa.int/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "rel": "license",
+      "type": "application/pdf",
+      "title": "Legal notice on the use of Copernicus Sentinel Data and Service Information"
+    }
+  ],
+  "auth:schemes": {
+    "s3": {
+      "type": "s3"
+    },
+    "oidc": {
+      "openIdConnectUrl": "https://identity.dataspace.copernicus.eu/auth/realms/CDSE/.well-known/openid-configuration",
+      "type": "openIdConnect"
+    }
+  },
+  "storage:schemes": {
+    "creodias-s3": {
+      "description": "Comprehensive Earth Observation Data (EODATA) archive offered by CREODIAS as a commercial part of CDSE, designed to provide users with access to a vast repository of satellite data without predefined quota limits.",
+      "title": "CREODIAS S3",
+      "type": "custom-s3",
+      "class": "hot",
+      "platform": "https://eodata.cloudferro.com",
+      "requester_pays": true
+    },
+    "cdse-s3": {
+      "description": "This endpoint provides access to EO data which is stored on the object storage of both CloudFerro Cloud and OpenTelekom Cloud (OTC). See the [documentation](https://documentation.dataspace.copernicus.eu/APIs/S3.html) for more information, including how to get credentials.",
+      "title": "Copernicus Data Space Ecosystem S3",
+      "type": "custom-s3",
+      "class": "hot",
+      "platform": "https://eodata.dataspace.copernicus.eu",
+      "requester_pays": false
+    }
+  }
+}

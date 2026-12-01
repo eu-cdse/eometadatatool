@@ -1,0 +1,24 @@
+metadata;file;mappings;datatype
+productGroupId;Inventory_Metadata.xml;//general:Group_ID/text();String
+processorVersion;Inventory_Metadata.xml;//general:File_Version/text();String
+processingDate;Inventory_Metadata.xml;"regex-match(//*[local-name()='Generation_Time']/text(), ""UTC=(.*)"")";DateTimeOffset
+beginningDateTime;Inventory_Metadata.xml;"regex-match(//*[local-name()='Validity_Start']/text(), ""UTC=(.*)"")";DateTimeOffset
+endingDateTime;Inventory_Metadata.xml;"regex-match(//*[local-name()='Validity_Stop']/text(), ""UTC=(.*)"")";DateTimeOffset
+orbitNumber;Inventory_Metadata.xml;//general:Start_Orbit_Number/text();Int64
+coordinates;Inventory_Metadata.xml;"geo_pnt2wkt(//*[local-name()='Geo_Pnt'])";String
+qualityStatus;Inventory_Metadata.xml;map(//general:Quality_Info,'{"100.0":"NOMINAL","default":"DEGRADED"}');String
+productType;Inventory_Metadata.xml;//general:File_Type/text();String
+cloudCover;Inventory_Metadata.xml;//general:CloudPercentage/text();Double
+instrumentShortName;Inventory_Metadata.xml;//general:Sensor_Code/text();String
+processingCenter;Inventory_Metadata.xml;//general:Processing_Station/text();String
+platformSerialIdentifier;Inventory_Metadata.xml;substring(//general:Satellite_Code/text(),3,1);String
+platformShortName;static;SENTINEL-2;String
+operationalMode;S2*_OPER_MTD_L*_*.xml;//*[local-name()='General_Info']/*[local-name()='Datatake_Info']/*[local-name()='DATATAKE_TYPE']/text();String
+relativeOrbitNumber;S2*_OPER_MTD_L*_*.xml;//*[local-name()='General_Info']/*[local-name()='Datatake_Info']/*[local-name()='SENSING_ORBIT_NUMBER']/text();Int64
+orbitDirection;S2*_OPER_MTD_L*_*.xml;//*[local-name()='General_Info']/*[local-name()='Datatake_Info']/*[local-name()='SENSING_ORBIT_DIRECTION']/text();String
+datastripId;S2*_OPER_MTD_L*_*.xml;/*/@datastripIdentifier;String
+sunAzimuth;S2*_OPER_MTD_L*_*.xml;sum(//Solar_Angles/AZIMUTH_ANGLE) div count(//Solar_Angles/AZIMUTH_ANGLE);Double
+sunElevation;S2*_OPER_MTD_L*_*.xml;90-sum(//Solar_Angles/ZENITH_ANGLE) div count(//Solar_Angles/ZENITH_ANGLE);Double
+MTD_DS:size;manifest.safe;//dataObject[@ID='S2_Level-1B_Datastrip_Metadata']/byteStream/@size;Int64
+MTD_DS:checksum;manifest.safe;//dataObject[@ID='S2_Level-1B_Datastrip_Metadata']/byteStream/checksum/text();String
+MTD_DS;manifest.safe;//dataObject[@ID='S2_Level-1B_Datastrip_Metadata']/byteStream/fileLocation/@href;String
