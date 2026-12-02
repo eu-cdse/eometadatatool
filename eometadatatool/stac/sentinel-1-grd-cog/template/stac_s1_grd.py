@@ -98,14 +98,17 @@ async def render(attr: dict[str, Any]) -> dict[str, Any]:
             checksum=attr['manifest.safe:checksum:MD5'],
             size=attr['manifest.safe:size'],
         ),
-        'thumbnail': ThumbnailAsset(
+    }
+
+    thumb_size = attr.get('thumbnail.png:size', 0)
+    if thumb_size > 0:
+        assets['thumbnail'] = ThumbnailAsset(
             path=f'{item_path}/preview/thumbnail.png',
             title='Thumbnail',
             roles=['thumbnail'],
-            checksum=attr['thumbnail.png:checksum'],
-            size=attr['thumbnail.png:size'],
-        ),
-    }
+            checksum=attr.get('thumbnail.png:checksum'),
+            size=thumb_size,
+        )
 
     for pol in polarizations:
         pol = pol.lower()

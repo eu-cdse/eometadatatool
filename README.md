@@ -666,3 +666,18 @@ To run all tests (internal functions, Item/Collection validation, and item gener
 ```bash
 .venv/bin/python .venv/bin/pytest -n auto
 ```
+
+## Publishing a GitHub release
+
+Follow the [clms2cdse release format](https://github.com/eu-cdse/clms2cdse/releases). Use a new `vMAJOR.MINOR` tag, a short title, and release notes that describe user-facing changes and any new requirements.
+
+After GitLab syncs `master`, identify the commit on the public GitHub `main` branch that contains the changes for the release. Use that GitHub commit SHA as the tag target. The public mirror has its own commit history.
+
+With GitHub CLI authenticated for `eu-cdse/eometadatatool`, set `release_tag`, `github_sha`, `release_title`, and `notes_file` to the new tag, the full GitHub commit SHA, the title, and the path to the release notes. Create a draft with:
+
+```bash
+gh release create "$release_tag" --repo eu-cdse/eometadatatool \
+  --target "$github_sha" --title "$release_title" --notes-file "$notes_file" --draft
+```
+
+Review the draft and publish it from [GitHub Releases](https://github.com/eu-cdse/eometadatatool/releases). GitHub provides ZIP and tar.gz source archives for the tag.
