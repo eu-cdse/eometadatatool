@@ -3,8 +3,13 @@
 Covers pure utilities and edge-case branches not exercised by the
 template integration tests in test_template_output.py.
 """
+from contextlib import asynccontextmanager
+from importlib import import_module
+from types import SimpleNamespace
+
 import pytest
 
+from eometadatatool.flags import configure_flags, get_flags, is_hidden, is_visible
 from eometadatatool.stac.framework.stac_asset import (
     has_meaningful_scale_or_offset,
     sanitize_nodata,
@@ -122,3 +127,125 @@ def test_generate_bands_unknown_raises():
 def test_generate_product_uuid_is_stable(identifier, expected):
     # Pinned values: a failure means every published product_uuid would change.
     assert generate_product_uuid(identifier) == expected
+
+
+def test_visible_flag_is_scoped():
+    assert is_visible() is True
+    with configure_flags(visible=False):
+        assert is_visible() is False
+        assert is_hidden() is True
+        # Flags are passed to extraction workers through this dictionary.
+        with configure_flags(**get_flags()._asdict()):
+            assert is_visible() is False
+    assert is_visible() is True
+    with configure_flags(hidden=True):
+        assert is_visible() is False
+    with configure_flags(hidden=True, visible=True):
+        assert is_visible() is True
+
+
+@pytest.mark.asyncio
+async def test_private_without_odata():
+    item = STACItem(
+        path='s3://eodata/collection/product.nc',
+        odata=None,
+        collection='example',
+        identifier='product',
+        assets={},
+        enclosure=False,
+        extra={
+            'datetime': '2025-01-01T00:00:00Z',
+            '_private': {'product_size': 42, 'product_uuid': None, 'visible': True},
+        },
+    )
+    private = (await item.generate())['properties']['_private']
+    assert private == {
+        'product_name': 'product.nc',
+        'product_uuid': generate_product_uuid('product.nc'),
+        'product_size': 42,
+        'visible': True,
+        'source_path': 's3://eodata/collection/product.nc',
+        'brands': {
+            'd1824fef-8cf8-2125-3788-e75e9075bfe3': {
+                'status': 'ONLINE',
+                'eviction_date': '2262-04-11T23:47:16.854775Z',
+                'assets': [],
+                'locations': [],
+            }
+        },
+        'odata_attributes': {},
+    }
+
+    with configure_flags(no_private=True):
+        assert '_private' not in (await item.generate())['properties']
+
+
+@pytest.mark.parametrize(
+    ('flags', 'expected_visible'),
+    [({}, True), ({'visible': False}, False), ({'hidden': True}, False), ({'no_private': True}, None)],
+)
+@pytest.mark.asyncio
+async def test_template_private_visibility(flags, expected_visible):
+    template = import_module('eometadatatool.stac.sentinel-2-gri-l1c.template.stac_s2_gri_l1c')
+    attr = {
+        'beginningDateTime': '2025-01-01T00:00:00Z',
+        'endingDateTime': '2025-01-01T00:00:00Z',
+        'processingDate': '2025-01-01T00:00:00Z',
+        'platformSerialIdentifier': 'S2A', 'orbitDirection': 'ASCENDING',
+        'relativeOrbitNumber': 1, 'grid:code': 'MGRS-31UDQ',
+        'identifier': 'product', 'private:product_size': 42,
+        'filepath': 's3://eodata/product.SAFE', 's3_scene': SimpleNamespace(subkeys={}),
+        'upperLeftX': 500000, 'upperLeftY': 5000000, 'colsNum': 1, 'rowsNum': 1,
+        'xDim': 10, 'yDim': -10, 'csCode': 32631,
+    }
+    with configure_flags(**flags):
+        props = (await template.render(attr))['properties']
+    if expected_visible is None:
+        assert '_private' not in props
+    else:
+        assert props['_private']['visible'] is expected_visible
+        assert props['_private']['product_name'] == 'product.SAFE'
+        assert props['_private']['odata_attributes'] == {}
+
+
+@pytest.mark.asyncio
+async def test_existing_odata_brands_remain_unchanged():
+    brands = {'existing-brand': {'status': 'OFFLINE', 'locations': [{'id': 'location'}]}}
+    odata = SimpleNamespace(
+        created_isodate='2025-01-01T00:00:00Z',
+        updated_isodate='2025-01-01T00:00:00Z',
+        published_isodate='2025-01-01T00:00:00Z',
+        origin=None,
+    )
+    item = STACItem(
+        path='s3://eodata/product.SAFE', odata=odata, collection='example',
+        identifier='product', assets={}, product_asset_name=None,
+        extra={'datetime': '2025-01-01T00:00:00Z', '_private': {'brands': brands}},
+    )
+    with configure_flags(extended_private_data=True):
+        private = (await item.generate())['properties']['_private']
+    assert private == {'brands': brands}
+
+
+@pytest.mark.parametrize(
+    ('args', 'hidden', 'no_private'),
+    [(['--hidden'], True, False), (['--visible', 'false'], True, False),
+     (['--no_private'], False, True), (['--no-private'], False, True)],
+)
+@pytest.mark.asyncio
+async def test_cli_flags_remain_compatible(monkeypatch, args, hidden, no_private):
+    from eometadatatool import metadata_extract
+
+    @asynccontextmanager
+    async def fake_s3():
+        yield
+
+    async def fake_extract(**kwargs):
+        assert get_flags().hidden is hidden
+        assert get_flags().no_private is no_private
+
+    fake_extract.__doc__ = metadata_extract.extract_metadata.__doc__
+    monkeypatch.setattr('sys.argv', ['metadata_extract', *args])
+    monkeypatch.setattr(metadata_extract, 'setup_s3_client', fake_s3)
+    monkeypatch.setattr(metadata_extract, 'extract_metadata', fake_extract)
+    await metadata_extract.run()

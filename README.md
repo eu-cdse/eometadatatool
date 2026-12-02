@@ -330,8 +330,9 @@ metadata_extract --scenes-file scenes.txt --out-pattern "./output/{name}.json"
 | `--fcoll FCOLL`                                 |  Enables FeatureCollection mode and specifies the file batch size.                                                                                              |
 | `--minify`                                        | Minify JSON output if possible (remove whitespace).                                                                                                          |
 | `--strict`                                        | Enable strict mode — raise exceptions on processing errors.                                                                                                  |
-| `--no_private`                                    | Remove private attributes.                                                                        |
-| `--hidden`                                        | Add hidden attributes                                                                        |
+| `--no-private`                                    | Omit private attributes (`--no_private` is also accepted). |
+| `--hidden`                                        | Set private product visibility to `false` (existing option). |
+| `--visible {true,false}`                          | Set private product visibility (default: `true`); cannot be combined with `--hidden`. |
 | `--profile`                                       | Enable application profiling to analyze performance. Works best with `--sequential`.                                                                         |
 | `--odata-endpoint`                                | Set the OData API endpoint to be used for metadata extraction.                                                                         |
 

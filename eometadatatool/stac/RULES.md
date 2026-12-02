@@ -189,7 +189,7 @@ For datasets without OData, derive `product_uuid` deterministically with
 `eometadatatool.stac.framework.utils`) instead of `odata.id`, and set
 `product_name` to the same value instead of `odata.name`. Use whichever key
 the template uses as the item identifier, and keep it stable: changing it
-changes the UUID of every existing product. Omit the
+changes the UUID of every existing product. The framework adds the default brand and empty `odata_attributes`. Omit the
 `if extended_private_data:` block entirely:
 
 ```python

@@ -82,7 +82,7 @@ async def render(attr: dict[str, Any]) -> dict[str, Any]:
     hidden_flag = is_hidden()
     if private_flag is False:
         props['_private'] = {}
-        props['_private']['product_size'] = odata.file_size
+        props['_private']['product_size'] = attr['private:product_size']
         props['_private']['product_uuid'] = generate_product_uuid(identifier)
         props['_private']['product_name'] = identifier
         props['_private']['visible'] = not hidden_flag

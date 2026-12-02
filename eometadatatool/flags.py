@@ -23,12 +23,13 @@ def configure_flags(
     no_private: bool = False,
     hidden: bool = False,
     extended_private_data: bool = False,
+    visible: bool | None = None,
 ):
     flags = _Flags(
         odata_endpoint=odata_endpoint,
         strict=strict,
         no_private=no_private,
-        hidden=hidden,
+        hidden=hidden if visible is None else not visible,
         extended_private_data=extended_private_data,
     )
     logging.debug('Configured runtime flags to %r', flags)
@@ -53,6 +54,10 @@ def get_odata_endpoint() -> str:
 
 def is_no_private() -> bool:
     return _CTX.get().no_private
+
+
+def is_visible() -> bool:
+    return not is_hidden()
 
 
 def is_hidden() -> bool:

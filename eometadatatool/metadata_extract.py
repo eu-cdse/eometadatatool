@@ -678,9 +678,14 @@ async def run() -> None:
         action='store_true',
     )
     parser.add_argument(
-        '--no_private', help='Remove private attributes', action='store_true'
+        '--no-private', '--no_private', dest='no_private', help='Remove private attributes', action='store_true'
     )
-    parser.add_argument('--hidden', help='Add hidden attributes', action='store_true')
+    visibility = parser.add_mutually_exclusive_group()
+    visibility.add_argument('--hidden', help='Hide the product', action='store_true')
+    visibility.add_argument(
+        '--visible', choices=('true', 'false'), type=str.lower, default='true',
+        help='Set private product visibility',
+    )
     parser.add_argument(
         '--profile',
         help='Enable application profiling',
@@ -723,6 +728,7 @@ async def run() -> None:
                 strict=args.strict,
                 no_private=args.no_private,
                 hidden=args.hidden,
+                visible=None if args.hidden else args.visible == 'true',
             ),
         ):
             await extract_metadata(

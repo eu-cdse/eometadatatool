@@ -1,5 +1,6 @@
 import datetime
 import logging
+import posixpath
 import re
 from collections.abc import Collection, Mapping, MutableSet
 from dataclasses import dataclass
@@ -23,6 +24,7 @@ from eometadatatool.stac.framework.stac_asset import (
 from eometadatatool.stac.framework.odata_source import ODataSource
 from eometadatatool.stac.framework.stac_extension import StacExtension
 from eometadatatool.stac.framework.stac_link import STACLink, ZipperLink
+from eometadatatool.stac.framework.utils import generate_product_uuid
 
 logger = logging.getLogger(__name__)
 
@@ -153,6 +155,9 @@ class STACItem:
 
         props.update(self.extra)
 
+        if is_no_private():
+            props.pop('_private', None)
+
         if 'processing:software' not in props:
             props['processing:software'] = {'eometadatatool': __version__}
         else:
@@ -202,6 +207,21 @@ class STACItem:
             props['_private']['product_name'] = self.odata.name
             if is_extended_private_data():
                 props['_private']['brands'] = self.odata.zipper_data
+
+        if not is_no_private() and self.odata is None and '_private' in props:
+            private = props['_private']
+            name = posixpath.basename(self.path.rstrip('/'))
+            private['product_name'] = name
+            private['product_uuid'] = private.get('product_uuid') or generate_product_uuid(name)
+            private['brands'] = {
+                'd1824fef-8cf8-2125-3788-e75e9075bfe3': {
+                    'status': 'ONLINE',
+                    'eviction_date': '2262-04-11T23:47:16.854775Z',
+                    'assets': [],
+                    'locations': [],
+                }
+            }
+            private['odata_attributes'] = {}
 
         links = [link.generate() for link in self.links]
         if self.enclosure is not False:
