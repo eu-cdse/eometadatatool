@@ -310,6 +310,21 @@ metadata_extract s3://eodata/Sentinel-2/MSI/L1C/2024/01/16/S2A_MSIL1C_20240116T0
 metadata_extract --scenes-file scenes.txt --out-pattern "./output/{name}.json"
 ```
 
+### ERA5-Land Monthly Virtual Zarr
+
+Pass the path of a monthly Icechunk store written by `era5-zarr-builder`, like any other scene:
+
+```bash
+metadata_extract s3://era5_land_monthly/2m_temperature/2026/11/era5_lh_europe_2026_11_2m_temperature.icechunk
+```
+
+The tool only reads the store: anonymously from `https://s3.waw3-2.cloudferro.com` first, then with the default
+S3 endpoint and credentials. Local stores are supported too. The monthly Item exposes a single S3 asset pointing to
+the Icechunk repository and uses a stable ID for the month and variable. Its `datetime`, `start_datetime` and
+`created` are the start of the month and `end_datetime` is its end, so they do not change as data arrives; the
+`valid_time` extent of its datacube covers every hour of the month. `updated` is the time of the latest commit to
+the store.
+
 ### Command-Line Arguments
 
 | Argument / Flag                                   | Description                                                                                                                                                  |

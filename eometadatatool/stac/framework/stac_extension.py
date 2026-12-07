@@ -29,6 +29,7 @@ class StacExtension(str, Enum):
     THEMES = 'https://stac-extensions.github.io/themes/v1.0.0/schema.json'
     TIMESTAMP = 'https://stac-extensions.github.io/timestamps/v1.1.0/schema.json'
     VIEW = 'https://stac-extensions.github.io/view/v1.1.0/schema.json'
+    ZARR = 'https://stac-extensions.github.io/zarr/v1.1.0/schema.json'
     CARD4L_OPTICAL = (
         'https://stac-extensions.github.io/card4l/v0.1.0/optical/schema.json'
     )

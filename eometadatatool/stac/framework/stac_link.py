@@ -12,7 +12,8 @@ type LinkRel = Literal[
     'via',
     'collection',
     'ceos-ard-specification',
-    'enclosure'
+    'enclosure',
+    'store',
 ]
 
 

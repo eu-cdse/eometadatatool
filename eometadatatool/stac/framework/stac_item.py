@@ -28,6 +28,15 @@ from eometadatatool.stac.framework.utils import generate_product_uuid
 
 logger = logging.getLogger(__name__)
 
+CREODIAS_S3_SCHEME = {
+    'title': 'CREODIAS S3',
+    'description': 'Comprehensive Earth Observation Data (EODATA) archive offered by CREODIAS as a commercial part of CDSE, designed to provide users with access to a vast repository of satellite data without predefined quota limits.',
+    'platform': 'https://eodata.cloudferro.com',
+    'requester_pays': True,
+    'type': 'custom-s3',
+    'class': 'hot',
+}
+
 
 @dataclass(kw_only=True, slots=True)
 class STACItem:
@@ -135,14 +144,7 @@ class STACItem:
                     'type': 'custom-s3',
                     'class': 'hot',
                 },
-                'creodias-s3': {
-                    'title': 'CREODIAS S3',
-                    'description': 'Comprehensive Earth Observation Data (EODATA) archive offered by CREODIAS as a commercial part of CDSE, designed to provide users with access to a vast repository of satellite data without predefined quota limits.',
-                    'platform': 'https://eodata.cloudferro.com',
-                    'requester_pays': True,
-                    'type': 'custom-s3',
-                    'class': 'hot',
-                },
+                'creodias-s3': CREODIAS_S3_SCHEME.copy(),
             },
             **self.extra,
         })
@@ -152,8 +154,6 @@ class STACItem:
                 'type': 'openIdConnect',
                 'openIdConnectUrl': 'https://identity.dataspace.copernicus.eu/auth/realms/CDSE/.well-known/openid-configuration',
             }
-
-        props.update(self.extra)
 
         if is_no_private():
             props.pop('_private', None)

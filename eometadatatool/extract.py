@@ -58,7 +58,10 @@ async def extract(
 ) -> tuple[Path, dict[str, MappedMetadataValue]]:
     register_function_namespace()
 
-    s3_scene = await S3Path.from_path(scene)
+    # The template reads an Icechunk store itself; its objects are not listed
+    s3_scene = (
+        await S3Path.from_path(scene) if scene.suffix != _ICECHUNK_SUFFIX else None
+    )
     local_group = get_local_group(scene) if s3_scene is None else None
     mapped_metadata: dict[str, MappedMetadataValue] = {}
     _add_scene_metadata(
@@ -137,6 +140,7 @@ async def extract(
     return scene, mapped_metadata
 
 
+_ICECHUNK_SUFFIX = '.icechunk'
 _IDENTIFIER_STRIP_RE = re.compile(r'\.(?:SAFE|EOF|SEN3)$', re.IGNORECASE)
 
 
@@ -184,7 +188,11 @@ def _add_scene_metadata(
         'Value': utcnow().isoformat(),
     }
 
-    all_files, all_s3_files = get_all_files(scene, s3_scene, local_group)
+    all_files, all_s3_files = (
+        get_all_files(scene, s3_scene, local_group)
+        if scene.suffix != _ICECHUNK_SUFFIX
+        else ((), ())
+    )
 
     for p in all_files:
         size = p.stat().st_size

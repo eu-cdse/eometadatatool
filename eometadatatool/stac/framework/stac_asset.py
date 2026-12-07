@@ -74,6 +74,9 @@ class STACAsset:
     extra: Mapping[str, Any] = EMPTY_MAPPING
     """Additional properties."""
 
+    s3_storage_refs: Collection[str] = ('cdse-s3', 'creodias-s3')
+    """Storage schemes attached to the S3 href."""
+
     def __post_init__(self):
         if self.path[-1] == '/':
             self.path = self.path.rstrip('/')
@@ -191,10 +194,7 @@ class STACAsset:
                 extensions.add(StacExtension.AUTHENTICATION)
                 asset['auth:refs'] = ('s3',)
                 extensions.add(StacExtension.STORAGE)
-                asset['storage:refs'] = (
-                    'cdse-s3',
-                    'creodias-s3',
-                )
+                asset['storage:refs'] = self.s3_storage_refs
                 return asset
 
         raise ValueError(f'Unsupported alternate kind {kind!r}')

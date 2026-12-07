@@ -1296,6 +1296,14 @@ from eometadatatool.clas.template import detect_template_name
             'S3A_TM_0_NAT____20200106T092819_20200106T110853_20200106T112115_6034_053_250______LN1_O_AL_002.SEN3.zip',
             'TM_0_NAT___',
         ),
+        (
+            's3://eodata/ERA5/era5_land_monthly/2m_temperature/2026/11/era5_lh_europe_2026_11_2m_temperature.icechunk',
+            'ERA5_ZARR',
+        ),
+        (
+            's3://eodata/ERA5/era5_land_hourly/2m_temperature/2026/11/01/era5_lh_europe_2026_11_01_2m_temperature.nc',
+            'ERA5',
+        ),
     ],
 )
 def test_get_product_type(input_scene, output_product_type):
@@ -1321,10 +1329,37 @@ def test_get_product_type(input_scene, output_product_type):
             'data/S3B_OL_1_ERR____20220620T182003_20220620T190427_20220621T000000_2664_067_184______PS2_O_NT_002.SEN3.zip',
             'S3_OL',
         ),
+        (
+            's3://era5_land_monthly/2m_temperature/2026/11/era5_lh_europe_2026_11_2m_temperature.icechunk',
+            'ERA5_ZARR',
+        ),
+        (
+            's3://eodata/ERA5/era5_land_hourly/2m_temperature/2026/11/01/era5_lh_europe_2026_11_01_2m_temperature.nc',
+            'ERA5',
+        ),
     ],
 )
 def test_get_mapping_rule(input_scene, rule_name):
     assert get_mapping_name(Path(input_scene)) == f'{rule_name}.csv'
+
+
+@pytest.mark.parametrize(
+    ('scene', 'template'),
+    [
+        (
+            '/eodata/ERA5/era5_land_monthly/2m_temperature/2026/11/era5_lh_europe_2026_11_2m_temperature.icechunk',
+            'stac_era5_zarr',
+        ),
+        (
+            '/eodata/ERA5/era5_land_hourly/2m_temperature/2026/11/01/era5_lh_europe_2026_11_01_2m_temperature.nc',
+            'stac_era5',
+        ),
+    ],
+)
+def test_detect_era5_template(scene, template):
+    scene = Path(scene)
+    product_type = get_product_type(scene)
+    assert detect_template_name(scene, product_type=product_type) == template
 
 
 @pytest.mark.parametrize('platform', ['A', 'B', 'C', 'D'])
@@ -1396,6 +1431,18 @@ def test_slc_support_requires_standard_product(
 )
 def test_is_stac_supported(scene, supported):
     assert is_stac_supported(scene) is supported
+
+
+@pytest.mark.parametrize(
+    'scene',
+    [
+        's3://eodata/ERA5/era5_land_monthly/2m_temperature/2026/11/era5_lh_europe_2026_11_2m_temperature.icechunk',
+        's3://era5_land_monthly/2m_temperature/2026/11/era5_lh_europe_2026_11_2m_temperature.icechunk/',
+        '/eodata/ERA5/era5_land_monthly/2m_temperature/2026/11/era5_lh_europe_2026_11_2m_temperature.icechunk',
+    ],
+)
+def test_icechunk_is_stac_supported(scene):
+    assert is_stac_supported(scene)
 
 
 _SUPPORTED_SCENE = Path(

@@ -295,6 +295,8 @@ def _from_scene(scene: Path) -> str | None:
         return 'stac_clms'
 
     # ERA5
+    if name.startswith('era5_lh_') and scene.suffix == '.icechunk':
+        return 'stac_era5_zarr'
     if name.startswith('era5_lh_'):
         return 'stac_era5'
 

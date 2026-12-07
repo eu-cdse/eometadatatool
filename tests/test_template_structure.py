@@ -18,6 +18,7 @@ _VISIBILITY_KEYS = {'visible', 'hidden'}
 _EXCEPT_EXTENDED_PRIVATE_IMPORT = {
     'copdem-cog/template/stac_copdem_cog.py',
     'dop20-de-th/template/stac_dop20_de_th.py',
+    'era5-zarr/template/stac_era5_zarr.py',
     'sentinel-1-card-bs/template/stac_s1_card_bs.py',
     'sentinel-2-gri-l1c/template/stac_s2_gri_l1c.py',
     'sentinel-2-gri-l1c-gcp/template/stac_s2_gri_l1c_gcp.py',

@@ -80,6 +80,31 @@ async def test_collection_without_required_metadata(scene):
     assert await get_collection_name(scene) is None
 
 
+@pytest.mark.parametrize(
+    ('scene', 'expected'),
+    [
+        (
+            's3://eodata/ERA5/era5_land_monthly/2m_temperature/2026/11/era5_lh_europe_2026_11_2m_temperature.icechunk',
+            'era5_land_hourly_2m_temperature_monthly_zarr',
+        ),
+        (
+            's3://era5_land_monthly/2m_temperature/2026/11/era5_lh_europe_2026_11_2m_temperature.icechunk/',
+            'era5_land_hourly_2m_temperature_monthly_zarr',
+        ),
+        (
+            '/eodata/ERA5/era5_land_monthly/2m_temperature/2026/11/era5_lh_europe_2026_11_2m_temperature.icechunk',
+            'era5_land_hourly_2m_temperature_monthly_zarr',
+        ),
+        (
+            's3://eodata/ERA5/era5_land_hourly/2m_temperature/2026/11/01/era5_lh_europe_2026_11_01_2m_temperature.nc',
+            'era5_land_hourly_2m_temperature',
+        ),
+    ],
+)
+async def test_era5_collection(scene, expected):
+    assert await get_collection_name(scene) == expected
+
+
 async def test_collection_from_unknown_clms_dataset_without_odata():
     example = next(p for p in _EXAMPLES if _CLMS_DIR in p.parents)
     parts = list(_scene_for(example).parts)

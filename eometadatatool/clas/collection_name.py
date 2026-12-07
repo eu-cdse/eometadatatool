@@ -203,6 +203,13 @@ def _era5_collection(scene: Path) -> str | None:
     return None
 
 
+def _era5_zarr_collection(scene: Path) -> str | None:
+    match scene.parts:
+        case (*_, 'era5_land_monthly', variable, _, _, _):
+            return f'era5_land_hourly_{variable}_monthly_zarr'
+    return None
+
+
 def _modis_collection(scene: Path) -> str | None:
     """modis/template/stac_modis.py:88,107,197-206.
 
@@ -348,6 +355,8 @@ async def get_collection_name(
         ## ERA5
         case 'stac_era5':
             return _era5_collection(scene)
+        case 'stac_era5_zarr':
+            return _era5_zarr_collection(scene)
 
         ## COP-DEM
         case 'stac_copdem_insp':

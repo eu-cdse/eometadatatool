@@ -17,8 +17,10 @@ from typing import Any
 from zipfile import ZipFile
 
 import h5netcdf
+import icechunk
 import netCDF4
 import numpy as np
+import zarr
 from pyproj import CRS
 from s3fs import S3FileSystem
 
@@ -604,6 +606,103 @@ def _extract_from_netcdf(
         )
 
     return {'attributes': attrs, 'variables': vars, 'dimensions': dims}
+
+
+def extract_from_icechunk(
+    scene: Path, *, public_endpoint: str | None = None
+) -> dict[str, Any]:
+    """Read metadata from an Icechunk repository on disk or S3.
+
+    Reads the Zarr metadata, the latitude/longitude coordinates and the tip
+    of the ``main`` branch, never the virtual chunks. An S3 store is opened
+    anonymously on ``public_endpoint`` first, then with the default
+    endpoint and credentials from the environment.
+    """
+    repo = _open_icechunk(scene, public_endpoint)
+    tip = next(iter(repo.ancestry(branch='main')))
+    session = repo.readonly_session(snapshot_id=tip.id)
+    group = zarr.open_group(
+        session.store, mode='r', zarr_format=3, use_consolidated=False
+    )
+    dims: dict[str, Any] = {}
+    variables: dict[str, Any] = {}
+    for name, array in group.arrays():
+        dimension_names = list(array.metadata.dimension_names or ())
+        for dim_name, size in zip(dimension_names, array.shape, strict=True):
+            dims.setdefault(
+                dim_name, {'name': dim_name, 'size': int(size), 'values': None}
+            )
+        if name in {'latitude', 'longitude'} and dimension_names == [name]:
+            values = array[...]
+            dims[name]['values'] = (float(values.min()), float(values.max()))
+        info: dict[str, Any] = {
+            'shape': tuple(array.shape),
+            'dimensions': dimension_names,
+            'dtype': array.dtype,
+            'nodata': _icechunk_value(array.metadata.fill_value),
+        }
+        for key in ('long_name', 'standard_name', 'comment', 'units'):
+            value = _icechunk_value(array.attrs.get(key))
+            if value is not None:
+                info[key] = value
+        variables[name] = info
+    attributes = {
+        key: value
+        for key, value in ((k, _icechunk_value(v)) for k, v in group.attrs.items())
+        if value is not None
+    }
+    return {
+        'attributes': attributes,
+        'dimensions': dims,
+        'variables': variables,
+        'snapshot': {'id': tip.id, 'written_at': tip.written_at},
+    }
+
+
+def _open_icechunk(scene: Path, public_endpoint: str | None) -> icechunk.Repository:
+    path = scene.as_posix()
+    if path[:4] != 's3:/':
+        return icechunk.Repository.open(icechunk.local_filesystem_storage(str(scene)))
+    bucket, _, prefix = path[4:].strip('/').partition('/')
+    uri = f's3://{bucket}/{prefix}'
+    # Without a region the AWS SDK asks the EC2 metadata service for one, which
+    # outside EC2 costs a timeout and a warning on every attempt
+    attempts: list[tuple[str, dict[str, Any]]] = []
+    if public_endpoint:
+        attempts.append((
+            f'anonymously at {public_endpoint}',
+            {'endpoint_url': public_endpoint, 'anonymous': True, 'region': 'default'},
+        ))
+    endpoint = _get_s3_endpoint()
+    region = getenv('AWS_REGION') or getenv('AWS_DEFAULT_REGION') or 'default'
+    attempts.append((
+        'with the default credentials' + (f' at {endpoint}' if endpoint else ''),
+        {'endpoint_url': endpoint, 'from_env': True, 'region': region},
+    ))
+    failures: list[str] = []
+    error: Exception | None = None
+    for description, options in attempts:
+        try:
+            storage = icechunk.s3_storage(
+                bucket=bucket, prefix=prefix, force_path_style=True, **options
+            )
+            return icechunk.Repository.open(storage)
+        except icechunk.IcechunkError as exc:
+            logging.debug('Cannot open Icechunk store %r %s: %r', uri, description, exc)
+            failures.append(f'{description}: {exc}')
+            error = exc
+    # Each attempt can fail for its own reason, e.g. a denied anonymous read
+    raise RuntimeError(
+        f'Failed to open Icechunk store {uri!r}; ' + '; '.join(failures)
+    ) from error
+
+
+def _icechunk_value(value: Any) -> Any:
+    if isinstance(value, np.generic):
+        return value.item()
+    if isinstance(value, bytes):
+        return value.decode()
+    return value
 
 
 def extract_from_hdf4(scene: Path) -> dict[str, Any]:

@@ -23,7 +23,7 @@ test_core_functions:
   stage: test
   rules: *mr_only_rules
   script:
-    - nix-shell --run "python .venv/bin/pytest -n auto tests/test_checksum.py tests/test_clas_utils.py tests/test_dict_to_tree.py tests/test_dlc.py tests/test_function_namespace.py tests/test_framework.py tests/test_collection_name.py tests/test_odata_auth.py"
+    - nix-shell --run "python .venv/bin/pytest -n auto tests/test_checksum.py tests/test_clas_utils.py tests/test_dict_to_tree.py tests/test_dlc.py tests/test_era5_monthly.py tests/test_icechunk_loader.py tests/test_function_namespace.py tests/test_framework.py tests/test_collection_name.py tests/test_odata_auth.py"
 
 test_gdal_transform:
   stage: test

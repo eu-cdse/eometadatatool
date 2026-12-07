@@ -1,0 +1,194 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "collection": "era5_land_hourly_2m_temperature_monthly_zarr",
+  "id": "era5_lh_europe_2026_11_2m_temperature",
+  "properties": {
+    "auth:schemes": {
+      "s3": {
+        "type": "s3"
+      }
+    },
+    "storage:schemes": {
+      "creodias-s3": {
+        "title": "CREODIAS S3",
+        "description": "Comprehensive Earth Observation Data (EODATA) archive offered by CREODIAS as a commercial part of CDSE, designed to provide users with access to a vast repository of satellite data without predefined quota limits.",
+        "platform": "https://s3.waw3-2.cloudferro.com",
+        "requester_pays": true,
+        "type": "custom-s3",
+        "class": "hot"
+      }
+    },
+    "datetime": "2026-11-01T00:00:00Z",
+    "start_datetime": "2026-11-01T00:00:00Z",
+    "end_datetime": "2026-11-30T23:59:59.999999Z",
+    "created": "2026-11-01T00:00:00Z",
+    "updated": "2026-12-07T08:54:12.659553Z",
+    "product:type": "2m_temperature",
+    "proj:code": "EPSG:4326",
+    "gsd": 11132.0,
+    "cube:dimensions": {
+      "valid_time": {
+        "type": "temporal",
+        "extent": [
+          "2026-11-01T00:00:00Z",
+          "2026-11-30T23:00:00Z"
+        ]
+      },
+      "longitude": {
+        "type": "spatial",
+        "axis": "x",
+        "extent": [
+          -31.0,
+          65.0
+        ],
+        "reference_system": 4326
+      },
+      "latitude": {
+        "type": "spatial",
+        "axis": "y",
+        "extent": [
+          24.0,
+          90.0
+        ],
+        "reference_system": 4326
+      }
+    },
+    "cube:variables": {
+      "t2m": {
+        "type": "data",
+        "dimensions": [
+          "valid_time",
+          "latitude",
+          "longitude"
+        ],
+        "description": "2 metre temperature",
+        "unit": "K"
+      }
+    },
+    "_private": {
+      "product_size": 1,
+      "product_uuid": "1a46714e-96d5-560c-88b1-94ed32e9623d",
+      "visible": true,
+      "source_path": "s3://eodata/ERA5/era5_land_monthly/2m_temperature/2026/11/era5_lh_europe_2026_11_2m_temperature.icechunk",
+      "product_name": "era5_lh_europe_2026_11_2m_temperature.icechunk",
+      "brands": {
+        "d1824fef-8cf8-2125-3788-e75e9075bfe3": {
+          "status": "ONLINE",
+          "eviction_date": "2262-04-11T23:47:16.854775Z",
+          "assets": [],
+          "locations": []
+        }
+      },
+      "odata_attributes": {}
+    },
+    "processing:software": {
+      "eometadatatool": "261204125321+dirty"
+    },
+    "expires": "2262-01-01T00:00:00.000000Z"
+  },
+  "bbox": [
+    -31.05,
+    23.95,
+    65.05,
+    89.9999999
+  ],
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          65.05,
+          23.95
+        ],
+        [
+          65.05,
+          89.9999999
+        ],
+        [
+          -31.05,
+          89.9999999
+        ],
+        [
+          -31.05,
+          23.95
+        ],
+        [
+          65.05,
+          23.95
+        ]
+      ]
+    ]
+  },
+  "links": [
+    {
+      "rel": "store",
+      "href": "s3://eodata/ERA5/era5_land_monthly/2m_temperature/2026/11/era5_lh_europe_2026_11_2m_temperature.icechunk",
+      "type": "application/vnd.zarr+icechunk",
+      "title": "Virtual Zarr store",
+      "auth:refs": [
+        "s3"
+      ],
+      "storage:refs": [
+        "creodias-s3"
+      ]
+    }
+  ],
+  "assets": {
+    "zarr": {
+      "type": "application/vnd.zarr+icechunk",
+      "title": "2 metre temperature",
+      "roles": [
+        "data",
+        "virtual"
+      ],
+      "href": "s3://eodata/ERA5/era5_land_monthly/2m_temperature/2026/11/era5_lh_europe_2026_11_2m_temperature.icechunk",
+      "zarr:zarr_format": 3,
+      "zarr:node_type": "group",
+      "zarr:consolidated": false,
+      "bands": [
+        {
+          "name": "t2m",
+          "description": "2 metre temperature"
+        }
+      ],
+      "proj:code": "EPSG:4326",
+      "proj:shape": [
+        661,
+        961
+      ],
+      "proj:transform": [
+        0.1,
+        0.0,
+        -31.05,
+        0.0,
+        -0.1,
+        90.05
+      ],
+      "proj:bbox": [
+        -31.05,
+        23.95,
+        65.05,
+        90.05
+      ],
+      "data_type": "float32",
+      "nodata": "nan",
+      "auth:refs": [
+        "s3"
+      ],
+      "storage:refs": [
+        "creodias-s3"
+      ]
+    }
+  },
+  "stac_extensions": [
+    "https://stac-extensions.github.io/authentication/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/datacube/v2.3.0/schema.json",
+    "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/product/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/storage/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/timestamps/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/zarr/v1.1.0/schema.json"
+  ]
+}
