@@ -105,6 +105,16 @@ def _from_scene(scene: Path) -> str:
             return f'S2_{name[9:19]}'
         return name[9:19]
     if name.startswith('S3'):
+        if name[9:19] in (
+            'AUX_GNSSRD',
+            'AUX_MOEORB',
+            'AUX_POEORB',
+            'AUX_PRCPTF',
+            'AUX_PROQUA',
+        ):
+            return f'S3_{name[9:19]}'
+        if name[3:7] == 'COMB':
+            return 'S3_AUX_COMB'
         return name[4:15]
     if name.startswith('S5P'):
         return f'S5P{name[8:20]}'

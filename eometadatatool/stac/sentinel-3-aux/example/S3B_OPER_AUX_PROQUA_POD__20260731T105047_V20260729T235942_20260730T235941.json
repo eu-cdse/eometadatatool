@@ -1,0 +1,115 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "collection": "sentinel-3-aux-proqua",
+  "id": "S3B_OPER_AUX_PROQUA_POD__20260731T105047_V20260729T235942_20260730T235941",
+  "properties": {
+    "created": "2026-07-31T10:52:14.256000Z",
+    "updated": "2026-07-31T10:53:04.059155Z",
+    "published": "2026-07-31T10:53:04.059155Z",
+    "eopf:origin_datetime": "2026-07-31T10:52:14.256000Z",
+    "auth:schemes": {
+      "s3": {
+        "type": "s3"
+      },
+      "oidc": {
+        "type": "openIdConnect",
+        "openIdConnectUrl": "https://identity.dataspace.copernicus.eu/auth/realms/CDSE/.well-known/openid-configuration"
+      }
+    },
+    "storage:schemes": {
+      "cdse-s3": {
+        "title": "Copernicus Data Space Ecosystem S3",
+        "description": "This endpoint provides access to EO data which is stored on the object storage of both CloudFerro Cloud and OpenTelekom Cloud (OTC). See the [documentation](https://documentation.dataspace.copernicus.eu/APIs/S3.html) for more information, including how to get credentials.",
+        "platform": "https://eodata.dataspace.copernicus.eu",
+        "requester_pays": false,
+        "type": "custom-s3",
+        "class": "hot"
+      },
+      "creodias-s3": {
+        "title": "CREODIAS S3",
+        "description": "Comprehensive Earth Observation Data (EODATA) archive offered by CREODIAS as a commercial part of CDSE, designed to provide users with access to a vast repository of satellite data without predefined quota limits.",
+        "platform": "https://eodata.cloudferro.com",
+        "requester_pays": true,
+        "type": "custom-s3",
+        "class": "hot"
+      }
+    },
+    "datetime": "2026-07-29T23:59:42.000000Z",
+    "start_datetime": "2026-07-29T23:59:42.000000Z",
+    "end_datetime": "2026-07-30T23:59:41.000000Z",
+    "platform": "sentinel-3b",
+    "constellation": "sentinel-3",
+    "instruments": [
+      "aux"
+    ],
+    "product:type": "AUX_PROQUA",
+    "processing:facility": "CPOD",
+    "processing:datetime": "2026-07-31T10:50:47.000000Z",
+    "processing:version": "4.2.0",
+    "_private": {
+      "product_size": 1544469,
+      "product_uuid": "7e3294dd-028f-43f9-9b25-ef8d3fb6aa21",
+      "product_name": "S3B_OPER_AUX_PROQUA_POD__20260731T105047_V20260729T235942_20260730T235941",
+      "visible": true,
+      "odata_attributes": {
+        "timeliness": "ST",
+        "processorName": "FocusPOD",
+        "baselineCollection": "001"
+      }
+    },
+    "processing:software": {
+      "eometadatatool": "260908113235"
+    },
+    "expires": "2262-01-01T00:00:00.000000Z"
+  },
+  "geometry": null,
+  "links": [
+    {
+      "rel": "enclosure",
+      "href": "s3://eodata/Sentinel-3/AUX/AUX_PROQUA/2026/07/29/S3B_OPER_AUX_PROQUA_POD__20260731T105047_V20260729T235942_20260730T235941.TGZ/",
+      "type": "application/x-directory",
+      "title": "S3 path to source directory",
+      "auth:refs": [
+        "s3"
+      ],
+      "storage:refs": [
+        "cdse-s3",
+        "creodias-s3"
+      ]
+    },
+    {
+      "rel": "version-history",
+      "href": "https://trace.dataspace.copernicus.eu/api/v1/traces/name/S3B_OPER_AUX_PROQUA_POD__20260731T105047_V20260729T235942_20260730T235941.TGZ",
+      "type": "application/json",
+      "title": "Product history record from the CDSE traceability service"
+    }
+  ],
+  "assets": {
+    "product": {
+      "type": "application/gzip",
+      "title": "Gzipped TAR archive",
+      "roles": [
+        "data",
+        "metadata",
+        "archive"
+      ],
+      "file:checksum": "d50110c406ce9321a7b2ad7f3270a3529d6c99",
+      "file:size": 1544469,
+      "file:local_path": "S3B_OPER_AUX_PROQUA_POD__20260731T105047_V20260729T235942_20260730T235941.TGZ",
+      "href": "https://download.dataspace.copernicus.eu/odata/v1/Products(7e3294dd-028f-43f9-9b25-ef8d3fb6aa21)/$value",
+      "auth:refs": [
+        "oidc"
+      ]
+    }
+  },
+  "stac_extensions": [
+    "https://cs-si.github.io/eopf-stac-extension/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/authentication/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/product/v1.1.0/schema.json",
+    "https://stac-extensions.github.io/storage/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/timestamps/v1.1.0/schema.json"
+  ]
+}

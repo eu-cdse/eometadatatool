@@ -126,6 +126,21 @@ def _from_scene(scene: Path) -> str | None:
     if name.startswith('Sentinel-2_mosaic_'):
         return 'stac_s2_mosaic'
 
+    # Sentinel-3 AUX
+    if name.startswith('S3') and (
+        name[9:19]
+        in (
+            'AUX_GNSSRD',
+            'AUX_MOEORB',
+            'AUX_POEORB',
+            'AUX_PRCPTF',
+            'AUX_PROQUA',
+        )
+        or name[3:7] == 'COMB'
+        or name[4:15] in ('SR___MDO_AX', 'SR___POE_AX', 'SR___ROE_AX')
+    ):
+        return 'stac_s3_aux'
+
     # Sentinel-3 OL
     if name.startswith('S3') and (
         'OL_1_EFR____' in name or 'OL_1_ERR____' in name

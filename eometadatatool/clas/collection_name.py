@@ -129,6 +129,13 @@ def _s6_collection(scene: Path) -> str | None:
     return f'sentinel-6-{sub}-{tl}'
 
 
+def _s3_aux_collection(scene: Path) -> str | None:
+    module = importlib.import_module(
+        'eometadatatool.stac.sentinel-3-aux.template.stac_s3_aux'
+    )
+    return module._recognize_collection(scene.name)
+
+
 def _s6_aux_collection(scene: Path) -> str | None:
     module = importlib.import_module(
         'eometadatatool.stac.sentinel-6-aux.template.stac_s6_aux'
@@ -318,6 +325,8 @@ async def get_collection_name(
             | 'stac_s3_sy_2_veg'
         ):
             return _s3_collection(detected_template, product_type, scene)
+        case 'stac_s3_aux':
+            return _s3_aux_collection(scene)
         case 'stac_s3_sl_2_aod':
             return 'sentinel-3-sl-2-aod-nrt'  # sentinel-3-sl2-aod/template/stac_s3_sl_2_aod.py:95
         case 'stac_s3_sy_2_aod':

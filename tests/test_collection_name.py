@@ -122,9 +122,6 @@ async def test_collection_from_unknown_clms_dataset_without_odata():
         Path(
             'S2A_OPER_AUX_ECMWFD_PDMC_20150620T000000_V20150621T000000_G20150621T000000'
         ),
-        Path(
-            'S3A_SR___ROE_AX_20250112T172502_20250112T190642_20250112T192517___________________POD_O_NR____.SEN3.zip'
-        ),
     ],
 )
 async def test_get_collection_name_returns_none_for_unmapped(scene: Path):
