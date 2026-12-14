@@ -8,6 +8,7 @@ from inspect import isawaitable
 from typing import Any
 
 from eometadatatool.custom_types import MappedMetadataValue, TemplateName
+from eometadatatool.mapped_metadata import MappedMetadata
 
 
 class TemplateNotFoundError(FileNotFoundError):
@@ -45,7 +46,11 @@ async def python_render(
     params = inspect.signature(render).parameters
     kwargs: dict[str, Any] = {}
     if 'attr' in params:
-        kwargs['attr'] = {k: v['Value'] for k, v in metadata.items()}
+        values = {k: v['Value'] for k, v in metadata.items()}
+        # keep naming the missing metafile when a template needs its attribute
+        kwargs['attr'] = (
+            metadata.derive(values) if isinstance(metadata, MappedMetadata) else values
+        )
     if 'metadata' in params:
         kwargs['metadata'] = metadata
 

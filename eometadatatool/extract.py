@@ -1,7 +1,6 @@
 import logging
 import re
 import tempfile
-from asyncio import TaskGroup
 from contextlib import AsyncExitStack, ExitStack
 from datetime import UTC, datetime
 from fnmatch import fnmatchcase
@@ -12,7 +11,9 @@ import orjson
 from lxml import etree
 import tarfile
 
+from eometadatatool.async_utils import task_group
 from eometadatatool.checksum import md5sum, sha256sum
+from eometadatatool.clas.mapping import get_mapping_name
 from eometadatatool.clas.product_type import get_product_type
 from eometadatatool.custom_types import MappedMetadataValue
 from eometadatatool.datacube import extract_dims_vars
@@ -21,6 +22,7 @@ from eometadatatool.dict_to_tree import dict_to_tree
 from eometadatatool.etree_utils import single_xpathobject_tostr, xpathobject_tostr
 from eometadatatool.function_namespace import register_function_namespace
 from eometadatatool.gdalinfo import run_gdalinfo
+from eometadatatool.mapped_metadata import MappedMetadata
 from eometadatatool.mapping_loader import (
     STATIC_METAFILE,
     MappingTarget,
@@ -63,7 +65,7 @@ async def extract(
         await S3Path.from_path(scene) if scene.suffix != _ICECHUNK_SUFFIX else None
     )
     local_group = get_local_group(scene) if s3_scene is None else None
-    mapped_metadata: dict[str, MappedMetadataValue] = {}
+    mapped_metadata = MappedMetadata(scene=str(s3_scene or scene))
     _add_scene_metadata(
         mapped_metadata, scene, s3_scene, local_group, gdalinfo=gdalinfo
     )
@@ -130,14 +132,26 @@ async def extract(
         for metafile, queries in mappings.items()
     )
     if sequential:
-        for task in tasks:
-            await task
+        missing = [await task for task in tasks]
     else:
-        async with TaskGroup() as tg:
-            for task in tasks:
-                tg.create_task(task)
+        async with task_group() as tg:
+            running = [tg.create_task(task) for task in tasks]
+        missing = [t.result() for t in running]
+
+    # A template that needs an attribute of a missing metafile gets an error naming it
+    for metafile in filter(None, missing):
+        mapped_metadata.mapping = mapped_metadata.mapping or _mapping_name(scene)
+        for attribute in mappings[metafile]:
+            mapped_metadata.missing.setdefault(attribute, metafile)
 
     return scene, mapped_metadata
+
+
+def _mapping_name(scene: Path) -> str:
+    try:
+        return get_mapping_name(scene)
+    except (KeyError, ValueError):
+        return '?'
 
 
 _ICECHUNK_SUFFIX = '.icechunk'
@@ -306,7 +320,7 @@ async def _add_metafile(
     metafile: str,
     queries: dict[str, MappingTarget],
     stack: AsyncExitStack,
-) -> None:
+) -> str | None:
     """Process a metadata file with the given queries.
 
     Handles both local and S3 files, extracting from archives if needed.
@@ -319,6 +333,9 @@ async def _add_metafile(
         metafile: Name of the metadata file to process.
         queries: Mapping of field names to XPath queries.
         stack: Async context stack for resource management.
+
+    Returns:
+        The metafile if it was not found, else None.
     """
     metapaths: tuple | list = (scene,)
     vsis3_s3_map: dict[Path, S3Path] = {}
@@ -337,7 +354,7 @@ async def _add_metafile(
                 metapaths = find_in_file_group(local_group, metafile)
         except FileNotFoundError as e:
             logging.info(e)
-            return
+            return metafile
 
         # for tiff/ENVI raster files on S3, use vsis3 to read metadata without
         # downloading -- an ENVI .img can be tens of GBs, same as a large COG
@@ -352,7 +369,7 @@ async def _add_metafile(
         ]
 
         # download file from S3
-        async with TaskGroup() as tg:
+        async with task_group() as tg:
             tasks = [
                 tg.create_task(stack.enter_async_context(s.tempfile()))
                 for s in other_s3
@@ -375,6 +392,7 @@ async def _add_metafile(
             queries,
             s3_path=vsis3_s3_map.get(metapath),
         )
+    return None
 
 
 # do not use this method directly, call it using _add_metafile(...) instead

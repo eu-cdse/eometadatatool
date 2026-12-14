@@ -1,5 +1,4 @@
 import logging
-from asyncio import TaskGroup
 from collections.abc import AsyncIterator, Collection, Mapping
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
@@ -17,6 +16,9 @@ from aiobotocore.config import AioConfig
 from asyncache import cached
 from lrucache_rs import LRUCache
 from sizestr import sizestr
+
+from eometadatatool.async_utils import task_group
+from eometadatatool.errors import ProductNotFoundError
 
 if TYPE_CHECKING:
     from types_aiobotocore_s3 import S3Client
@@ -65,6 +67,7 @@ class S3Path(NamedTuple):
         """Parse a Path into an S3Path, containing bucket and key information.
 
         :param path: Path to the file, e.g. `s3://bucket/key`.
+        :raises ProductNotFoundError: If nothing exists on S3 under the path.
         :return: S3Path instance, or None if the path is not a valid S3 path.
         """
         match path.parents:
@@ -79,7 +82,7 @@ class S3Path(NamedTuple):
                 logging.debug('%r is not a valid S3 path', str(path))
                 return None
         key = key.rstrip('/')
-        async with TaskGroup() as tg:
+        async with task_group() as tg:
             subkeys_t = tg.create_task(_get_subkeys(path, bucket, key))
             head_t = tg.create_task(_head_object(bucket, key))
 
@@ -89,6 +92,8 @@ class S3Path(NamedTuple):
         if not subkeys and not head:
             subkeys = await _get_group_subkeys(path, bucket, key)
             is_group = bool(subkeys)
+            if not subkeys:
+                raise ProductNotFoundError(f'Product not found on S3: s3://{bucket}/{key}')
         last_modified = head.get('LastModified') or datetime.fromtimestamp(0, UTC)
         etag = _normalize_etag(head.get('ETag', '0' * 32))
         size = head.get('ContentLength', 0)

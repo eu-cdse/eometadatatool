@@ -437,6 +437,7 @@ def _extract_from_netcdf_s3(path: str) -> dict[str, dict | Any]:
             except Exception as exc:
                 raise RuntimeError(
                     f'Failed to read HDF5/netCDF-4 file from S3 {path!r} with h5netcdf'
+                    f' ({type(exc).__name__}: {exc})'
                 ) from exc
         else:
             # NetCDF-3 classic: netCDF4 requires a seekable buffer or memory,

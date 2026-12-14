@@ -24,7 +24,7 @@ def no_requests(monkeypatch):
     def unexpected_request(*args, **kwargs):
         raise AssertionError('Collection lookup must not make requests')
 
-    monkeypatch.setattr('eometadatatool.dlc.get_odata_id', unexpected_request)
+    # Block sockets, not dlc.get_odata_id: templates imported here would keep the fake for later tests
     monkeypatch.setattr(socket, 'getaddrinfo', unexpected_request)
     monkeypatch.setattr(socket.socket, 'connect', unexpected_request)
 

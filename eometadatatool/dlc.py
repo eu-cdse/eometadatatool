@@ -21,6 +21,7 @@ from shapely import (
 
 from eometadatatool.custom_types import MappedMetadataValue
 from eometadatatool.datetime_utils import cap_datetime
+from eometadatatool.errors import MissingPublicationDateError, ODataNotFoundError
 from eometadatatool.flags import get_odata_endpoint
 from eometadatatool.geom_utils import normalize_geometry
 from eometadatatool.odata_auth import ODATA_AUTH
@@ -60,10 +61,6 @@ class ODataInfo(NamedTuple):
     geo_footprint: dict[str, Any] | None
     content_isodate: dict[str, Any] | None
     attributes: dict[str, Any] | None
-
-
-class ODataNotFoundError(ValueError):
-    pass
 
 
 @stamina.retry(on=HTTPError, attempts=2)
@@ -115,6 +112,11 @@ async def get_odata_id(
             )
             if data is None:
                 raise ODataNotFoundError(f'Product {input!r} not found in datahub.creodias.eu')
+
+    if not data.get('PublicationDate'):
+        raise MissingPublicationDateError(
+            f'Missing publication date in source for {data.get("Name", input)!r}'
+        )
 
     assets: Sequence[dict[str, Any]] = data.get('Assets', ())
     attributes: Sequence[dict[str, Any]] = data['Attributes']

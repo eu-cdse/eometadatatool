@@ -26,6 +26,7 @@ from rich_argparse import ArgumentDefaultsRichHelpFormatter
 from eometadatatool.clas.template import detect_template_name
 from eometadatatool.custom_types import TemplateName
 from eometadatatool.docstring import parse_docstring_param
+from eometadatatool.errors import NoTemplateError
 from eometadatatool.extract import extract, utcnow
 from eometadatatool.flags import configure_flags, get_flags
 from eometadatatool.logging_conf import configure_logging
@@ -169,78 +170,10 @@ async def extract_metadata(
     num_tasks = len(scene)  # Queue.qsize() is not supported on macOS
     tasks: Queue[_TaskItem] = Queue()
     results: Queue[_ResultItem] = Queue()
-    if isinstance(next(iter(scene), None), Path | NoneType):
-        logging.debug('Processing scenes as Paths')
-        for s in cast('Collection[Path]', scene):
-            tasks.put(_TaskItem(s, None), False)
-        if scenes_file is not None:
-            logging.debug('Loading scenes from %r', scenes_file)
-            for line in scenes_file.read_text().splitlines():
-                if line := line.strip():
-                    num_tasks += 1
-                    tasks.put(_TaskItem(Path(line), None), False)
-    else:
-        logging.debug('Processing scenes as JSON objects')
-        if scenes_file is not None:
-            raise ValueError('Cannot use scenes_file with JSON scenes input')
-        for json_data in cast('Collection[dict[str, Any]]', scene):
-            parsed_odata_response = json_data['value']
-            s = Path(parsed_odata_response['S3Path'])
-            tasks.put(_TaskItem(s, parsed_odata_response), False)
-
-    logging.debug('Scheduled processing of %d tasks', num_tasks)
-    if num_tasks > 1 and out_pattern is None:
-        raise ValueError('When specifying multiple scenes, --out-pattern is required')
-    if num_workers > (optimal_workers := ceil(num_tasks / concurrency_per_worker)):
-        num_workers = optimal_workers
-        logging.info('Reduced CPU workers to %d due to small workload', num_workers)
-
-    # wait for queue to synchronize
-    if num_tasks:
-        while tasks.empty():  # noqa: ASYNC110
-            await asyncio.sleep(0.001)
-
-    if num_workers <= 1:
-        # avoids process startup overhead and makes debugging easier
-        logging.debug('Starting 1 CPU worker in the foreground')
-        await _cpu_worker(
-            worker_id=0,
-            tasks=tasks,
-            results=results,
-            template=template,
-            gdalinfo=gdalinfo,
-            fail_log=fail_log,
-            concurrency_per_worker=concurrency_per_worker,
-            out_pattern=out_pattern,
-            sequential=sequential,
-            minify=minify,
-        )
-    else:
-        logging.debug('Starting %d CPU workers in the background', num_workers)
-        worker_log_level = cast(
-            "Literal['WARNING', 'INFO', 'DEBUG']",
-            logging.getLevelName(logging.getLogger().getEffectiveLevel()),
-        )
-        for worker_id in range(num_workers):
-            Process(
-                target=_run_cpu_worker_sync,
-                kwargs={
-                    'worker_id': worker_id,
-                    'tasks': tasks,
-                    'results': results,
-                    'template': template,
-                    'gdalinfo': gdalinfo,
-                    'fail_log': fail_log,
-                    'concurrency_per_worker': concurrency_per_worker,
-                    'out_pattern': out_pattern,
-                    'sequential': sequential,
-                    'minify': minify,
-                    'log_level': worker_log_level,
-                    # context variables are not inherited by child processes
-                    'flags': get_flags()._asdict(),
-                },
-                daemon=True,
-            ).start()
+    # On error the feeder may still be writing to a pipe that we need to close.
+    tasks._ignore_epipe = results._ignore_epipe = True
+    workers: list[Process] = []
+    completed = False
 
     # process results
     buffer_size = 32 * 1024 * 1024  # 32 MB
@@ -255,113 +188,203 @@ async def extract_metadata(
         {} if write_to_return else None
     )
 
-    for _ in range(num_tasks):
-        timeout: float | None = None
-        deadline = (monotonic() + task_timeout) if task_timeout is not None else None
-        while (timeout := deadline - monotonic()) > 0 if deadline is not None else True:
-            try:
-                result = results.get(True, timeout)
-                break
-            except Empty:
-                continue
+    try:
+        if isinstance(next(iter(scene), None), Path | NoneType):
+            logging.debug('Processing scenes as Paths')
+            for s in cast('Collection[Path]', scene):
+                tasks.put(_TaskItem(s, None), False)
+            if scenes_file is not None:
+                logging.debug('Loading scenes from %r', scenes_file)
+                for line in scenes_file.read_text().splitlines():
+                    if line := line.strip():
+                        num_tasks += 1
+                        tasks.put(_TaskItem(Path(line), None), False)
         else:
-            raise TimeoutError('Timeout waiting for task to complete')
+            logging.debug('Processing scenes as JSON objects')
+            if scenes_file is not None:
+                raise ValueError('Cannot use scenes_file with JSON scenes input')
+            for json_data in cast('Collection[dict[str, Any]]', scene):
+                parsed_odata_response = json_data['value']
+                s = Path(parsed_odata_response['S3Path'])
+                tasks.put(_TaskItem(s, parsed_odata_response), False)
 
-        error = result.error
-        if error is not None:
-            if current_file is not None:
-                current_file.close()
-                current_file = None
-            raise error
+        logging.debug('Scheduled processing of %d tasks', num_tasks)
+        if num_tasks > 1 and out_pattern is None:
+            raise ValueError('When specifying multiple scenes, --out-pattern is required')
+        if num_workers > (optimal_workers := ceil(num_tasks / concurrency_per_worker)):
+            num_workers = optimal_workers
+            logging.info('Reduced CPU workers to %d due to small workload', num_workers)
 
-        rendered = result.rendered
-        if rendered is None:
-            continue  # was raw print to console
+        # wait for queue to synchronize
+        if num_tasks:
+            while tasks.empty():  # noqa: ASYNC110
+                await asyncio.sleep(0.001)
 
-        assert out_pattern is not None
-        new_out_path = _get_out_path(
-            out_pattern,
-            ndjson_batch_id,
-            fcoll_batch_id,
-            scene=result.scene,
-            mkdir=not write_to_return,
-        )
-
-        # handle output changes
-        if current_out_path != new_out_path or (
-            ndjson_batch_id is None and fcoll_batch_id is None
-        ):
-            current_out_path = new_out_path
-
-            if return_vfs is not None:
-                if new_out_path not in return_vfs:
-                    return_vfs[new_out_path] = []
-            else:
-                if current_file is not None:
-                    current_file.close()
-                try:
-                    current_file = new_out_path.open('xb', buffer_size)
-                except FileExistsError:
-                    if not force:
-                        raise
-                    logging.info('Overwriting existing output file %r', new_out_path)
-                    current_file = new_out_path.open('wb', buffer_size)
-
-        # store the rendered data
-        if return_vfs is not None:
-            assert current_out_path is not None
-            return_vfs[current_out_path].append(rendered)
-        else:
-            if fcoll_batch_id is not None:
-                fcoll_features.append(rendered)
-            else:
-                assert current_file is not None
-                current_file.write(
-                    orjson.dumps(rendered, option=0 if minify else orjson.OPT_INDENT_2)
-                )
-
-        # add newline separator for NDJSON in file mode
-        if return_vfs is None and ndjson_batch_id is not None:
-            assert current_file is not None
-            current_file.write(b'\n')
-
-        # update NDJSON batch ID if needed
-        if ndjson_batch_id is not None:
-            ndjson_counter += 1
-            if ndjson_counter == ndjson:
-                ndjson_counter = 0
-                ndjson_batch_id += 1
-                logging.debug('Incremented NDJSON batch ID to %d', ndjson_batch_id)
-
-        # update FeatureCollection batch ID if needed
-        if fcoll_batch_id is not None:
-            fcoll_counter += 1
-            if fcoll_counter == fcoll:
-                fcoll_counter = 0
-                fcoll_batch_id += 1
-                logging.debug(
-                    'Incremented FeatureCollection batch ID to %d', fcoll_batch_id
-                )
-                assert current_file is not None
-                current_file.write(
-                    orjson.dumps(
-                        {'type': 'FeatureCollection', 'features': fcoll_features},
-                        option=0 if minify else orjson.OPT_INDENT_2,
-                    )
-                )
-                fcoll_features.clear()
-
-    if fcoll_batch_id is not None and len(fcoll_features) > 0:
-        assert current_file is not None
-        current_file.write(
-            orjson.dumps(
-                {'type': 'FeatureCollection', 'features': fcoll_features},
-                option=0 if minify else orjson.OPT_INDENT_2,
+        if num_workers <= 1:
+            # avoids process startup overhead and makes debugging easier
+            logging.debug('Starting 1 CPU worker in the foreground')
+            await _cpu_worker(
+                worker_id=0,
+                tasks=tasks,
+                results=results,
+                template=template,
+                gdalinfo=gdalinfo,
+                fail_log=fail_log,
+                concurrency_per_worker=concurrency_per_worker,
+                out_pattern=out_pattern,
+                sequential=sequential,
+                minify=minify,
             )
-        )
+        else:
+            logging.debug('Starting %d CPU workers in the background', num_workers)
+            worker_log_level = cast(
+                "Literal['WARNING', 'INFO', 'DEBUG']",
+                logging.getLevelName(logging.getLogger().getEffectiveLevel()),
+            )
+            for worker_id in range(num_workers):
+                worker = Process(
+                    target=_run_cpu_worker_sync,
+                    kwargs={
+                        'worker_id': worker_id,
+                        'tasks': tasks,
+                        'results': results,
+                        'template': template,
+                        'gdalinfo': gdalinfo,
+                        'fail_log': fail_log,
+                        'concurrency_per_worker': concurrency_per_worker,
+                        'out_pattern': out_pattern,
+                        'sequential': sequential,
+                        'minify': minify,
+                        'log_level': worker_log_level,
+                        # context variables are not inherited by child processes
+                        'flags': get_flags()._asdict(),
+                    },
+                    daemon=True,
+                )
+                worker.start()
+                workers.append(worker)
 
-    if current_file is not None:
-        current_file.close()
+        for _ in range(num_tasks):
+            timeout: float | None = None
+            deadline = (monotonic() + task_timeout) if task_timeout is not None else None
+            while (timeout := deadline - monotonic()) > 0 if deadline is not None else True:
+                try:
+                    result = results.get(True, timeout)
+                    break
+                except Empty:
+                    continue
+            else:
+                raise TimeoutError('Timeout waiting for task to complete')
+
+            error = result.error
+            if error is not None:
+                raise error
+
+            rendered = result.rendered
+            if rendered is None:
+                continue  # was raw print to console
+
+            assert out_pattern is not None
+            new_out_path = _get_out_path(
+                out_pattern,
+                ndjson_batch_id,
+                fcoll_batch_id,
+                scene=result.scene,
+                mkdir=not write_to_return,
+            )
+
+            # handle output changes
+            if current_out_path != new_out_path or (
+                ndjson_batch_id is None and fcoll_batch_id is None
+            ):
+                current_out_path = new_out_path
+
+                if return_vfs is not None:
+                    if new_out_path not in return_vfs:
+                        return_vfs[new_out_path] = []
+                else:
+                    if current_file is not None:
+                        current_file.close()
+                    try:
+                        current_file = new_out_path.open('xb', buffer_size)
+                    except FileExistsError:
+                        if not force:
+                            raise
+                        logging.info('Overwriting existing output file %r', new_out_path)
+                        current_file = new_out_path.open('wb', buffer_size)
+
+            # store the rendered data
+            if return_vfs is not None:
+                assert current_out_path is not None
+                return_vfs[current_out_path].append(rendered)
+            else:
+                if fcoll_batch_id is not None:
+                    fcoll_features.append(rendered)
+                else:
+                    assert current_file is not None
+                    current_file.write(
+                        orjson.dumps(rendered, option=0 if minify else orjson.OPT_INDENT_2)
+                    )
+
+            # add newline separator for NDJSON in file mode
+            if return_vfs is None and ndjson_batch_id is not None:
+                assert current_file is not None
+                current_file.write(b'\n')
+
+            # update NDJSON batch ID if needed
+            if ndjson_batch_id is not None:
+                ndjson_counter += 1
+                if ndjson_counter == ndjson:
+                    ndjson_counter = 0
+                    ndjson_batch_id += 1
+                    logging.debug('Incremented NDJSON batch ID to %d', ndjson_batch_id)
+
+            # update FeatureCollection batch ID if needed
+            if fcoll_batch_id is not None:
+                fcoll_counter += 1
+                if fcoll_counter == fcoll:
+                    fcoll_counter = 0
+                    fcoll_batch_id += 1
+                    logging.debug(
+                        'Incremented FeatureCollection batch ID to %d', fcoll_batch_id
+                    )
+                    assert current_file is not None
+                    current_file.write(
+                        orjson.dumps(
+                            {'type': 'FeatureCollection', 'features': fcoll_features},
+                            option=0 if minify else orjson.OPT_INDENT_2,
+                        )
+                    )
+                    fcoll_features.clear()
+
+        if fcoll_batch_id is not None and len(fcoll_features) > 0:
+            assert current_file is not None
+            current_file.write(
+                orjson.dumps(
+                    {'type': 'FeatureCollection', 'features': fcoll_features},
+                    option=0 if minify else orjson.OPT_INDENT_2,
+                )
+            )
+
+        completed = True
+    finally:
+        if not completed:
+            for worker in workers:
+                worker.terminate()
+        for worker in workers:
+            worker.join()
+            worker.close()
+        if completed:
+            tasks.close()
+            tasks.join_thread()
+            results.close()
+            results.join_thread()
+        else:
+            # CPython 3.14 closes the pipe reader before joining the feeder.
+            tasks._terminate_broken()
+            results._terminate_broken()
+        if current_file is not None:
+            current_file.close()
 
     return return_vfs
 
@@ -484,14 +507,15 @@ async def _extract_and_render(
             pprint(metadata, console=Console(width=120))  # raw print metadata
             return None
 
+        # Raw metadata is not a STAC item and holds non-JSON values (S3Path),
+        # so a scene no template handles is a failure of that scene.
+        if scene_template is None:
+            raise NoTemplateError(f'No STAC template for scene {scene.name!r}')
+
         if parsed_odata_response is not None:
             stack.enter_context(configure_odata_response(parsed_odata_response))
 
-        rendered = (
-            await render_template(scene, scene_template, metadata)
-            if scene_template is not None
-            else metadata
-        )
+        rendered = await render_template(scene, scene_template, metadata)
 
         if out_pattern is None:
             # Print to console
